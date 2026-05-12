@@ -1,10 +1,68 @@
 <resources>
-    <string name="app_name">CampinaConnect</string>
+    <string name="app_name">CampiñaConnect</string>
+    <string name="app_tagline">El comercio de Azuaga en tu mano</string>
+
+    <!-- Roles -->
     <string-array name="roles_array">
         <item>Selecciona un rol</item>
         <item>Cliente</item>
         <item>Comercio</item>
     </string-array>
 
+    <!-- Bottom nav -->
+    <string name="nav_mapa">Mapa</string>
+    <string name="nav_comercios">Comercios</string>
+    <string name="nav_muro">Muro</string>
+    <string name="nav_perfil">Perfil</string>
 
+    <!-- Auth -->
+    <string name="login_title">CampiñaConnect</string>
+    <string name="login_subtitle">El comercio de Azuaga en tu mano</string>
+    <string name="login_email_hint">Correo electrónico</string>
+    <string name="login_password_hint">Contraseña</string>
+    <string name="login_button">ENTRAR</string>
+    <string name="login_go_to_register">¿Eres un nuevo comercio? Regístrate aquí</string>
+    <string name="login_welcome">¡Bienvenido de nuevo!</string>
+    <string name="login_fields_required">Por favor, rellena todos los campos</string>
+
+    <!-- Registro -->
+    <string name="register_title">Únete a CampiñaConnect</string>
+    <string name="register_name_hint">Nombre completo</string>
+    <string name="register_email_hint">Correo electrónico</string>
+    <string name="register_password_hint">Contraseña (mín. 6 caracteres)</string>
+    <string name="register_button">CREAR CUENTA</string>
+    <string name="register_back">&lt;</string>
+    <string name="register_validation_error">Completa los datos (Pass: mín. 6 carac.)</string>
+    <string name="register_select_role">Debes seleccionar un rol</string>
+
+    <!-- Comercios -->
+    <string name="comercios_title">Comercios de Azuaga</string>
+    <string name="comercios_empty">Aún no hay comercios registrados</string>
+    <string name="comercios_nuevo">Registrar mi comercio</string>
+    <string name="comercio_nombre_hint">Nombre del comercio</string>
+    <string name="comercio_tipo_hint">Tipo (Frutería, Bar, Ferretería…)</string>
+    <string name="comercio_direccion_hint">Dirección</string>
+    <string name="comercio_telefono_hint">Teléfono de contacto</string>
+    <string name="comercio_descripcion_hint">Descripción del comercio</string>
+    <string name="comercio_guardar">Guardar comercio</string>
+    <string name="comercio_subir_logo">Subir logo</string>
+
+    <!-- Muro -->
+    <string name="muro_title">Muro de novedades</string>
+    <string name="muro_empty">Aún no hay publicaciones</string>
+    <string name="muro_nueva">Nueva publicación</string>
+    <string name="publicacion_texto_hint">¿Qué quieres compartir con tus clientes?</string>
+    <string name="publicacion_publicar">Publicar</string>
+    <string name="publicacion_adjuntar">Adjuntar imagen</string>
+
+    <!-- Perfil -->
+    <string name="perfil_title">Mi perfil</string>
+    <string name="perfil_cerrar_sesion">Cerrar sesión</string>
+    <string name="perfil_rol_cliente">Cuenta de cliente</string>
+    <string name="perfil_rol_comercio">Cuenta de comercio</string>
+
+    <!-- Errores comunes -->
+    <string name="error_generic">Ha ocurrido un error</string>
+    <string name="error_sin_conexion">Sin conexión a internet</string>
+    <string name="error_solo_comercios">Solo cuentas de comercio pueden hacer esto</string>
 </resources>

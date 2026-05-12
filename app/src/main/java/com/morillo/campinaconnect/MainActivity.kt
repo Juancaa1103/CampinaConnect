@@ -12,21 +12,15 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.google.firebase.auth.FirebaseAuth
 import com.morillo.campinaconnect.auth.RegisterActivity
+import com.morillo.campinaconnect.data.Session
+import com.morillo.campinaconnect.home.HomeActivity
 
 class MainActivity : AppCompatActivity() {
     private lateinit var auth: FirebaseAuth
 
-
-
     private fun isValidEmail(email: String): Boolean {
         return android.util.Patterns.EMAIL_ADDRESS.matcher(email).matches()
     }
-
-
-
-
-
-
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -40,43 +34,67 @@ class MainActivity : AppCompatActivity() {
             insets
         }
 
-        // Referencias a los componentes
+        // Autologin: si ya hay sesión Firebase activa, cargar perfil y saltar a Home
+        if (auth.currentUser != null) {
+            Session.cargarDesdeFirestore { user ->
+                if (user != null) irAHome()
+            }
+        }
+
         val emailField = findViewById<EditText>(R.id.etEmail)
         val passwordField = findViewById<EditText>(R.id.etPassword)
         val loginButton = findViewById<Button>(R.id.btnLogin)
         val tvGoToRegister = findViewById<TextView>(R.id.tvGoToRegister)
 
-        // Click del botón LOGIN
         loginButton.setOnClickListener {
-            val email = emailField.text.toString()
+            val email = emailField.text.toString().trim()
             val pass = passwordField.text.toString()
 
-            if (email.isNotEmpty() && pass.isNotEmpty()) {
-                auth.signInWithEmailAndPassword(email, pass)
-                    .addOnCompleteListener { task ->
-                        if (task.isSuccessful) {
-                            Toast.makeText(this, "¡Bienvenido de nuevo!", Toast.LENGTH_SHORT).show()
-
-                            //val intent = Intent(this, HomeActivity::class.java)
-                            //startActivity(intent)
-                            //finish()
-                        } else {
-                            Toast.makeText(
-                                this,
-                                "Error: ${task.exception?.message}",
-                                Toast.LENGTH_LONG
-                            ).show()
-                        }
-                    }
-            } else {
-                Toast.makeText(this, "Por favor, rellena todos los campos", Toast.LENGTH_SHORT).show()
+            if (email.isEmpty() || pass.isEmpty()) {
+                Toast.makeText(this, R.string.login_fields_required, Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
             }
+            if (!isValidEmail(email)) {
+                Toast.makeText(this, "Correo no válido", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
+            loginButton.isEnabled = false
+            auth.signInWithEmailAndPassword(email, pass)
+                .addOnCompleteListener { task ->
+                    if (task.isSuccessful) {
+                        Session.cargarDesdeFirestore { user ->
+                            if (user != null) {
+                                Toast.makeText(this, R.string.login_welcome, Toast.LENGTH_SHORT).show()
+                                irAHome()
+                            } else {
+                                loginButton.isEnabled = true
+                                Toast.makeText(
+                                    this,
+                                    "No se pudo cargar tu perfil. Vuelve a intentarlo.",
+                                    Toast.LENGTH_LONG
+                                ).show()
+                            }
+                        }
+                    } else {
+                        loginButton.isEnabled = true
+                        Toast.makeText(
+                            this,
+                            "Error: ${task.exception?.message}",
+                            Toast.LENGTH_LONG
+                        ).show()
+                    }
+                }
         }
 
-        // Click del texto "ir a registro" (FUERA del loginButton!)
         tvGoToRegister.setOnClickListener {
-            val intent = Intent(this, RegisterActivity::class.java)
-            startActivity(intent)
+            startActivity(Intent(this, RegisterActivity::class.java))
         }
+    }
+
+    private fun irAHome() {
+        startActivity(Intent(this, HomeActivity::class.java).apply {
+            flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_NEW_TASK
+        })
+        finish()
     }
 }

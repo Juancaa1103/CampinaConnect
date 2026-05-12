@@ -54,16 +54,20 @@ class RegisterActivity : AppCompatActivity() {
         spinnerRol.adapter = adapter
 
         btnRegistrar.setOnClickListener {
-            val nombre = etNombre.text.toString()
-            val email = etEmail.text.toString()
+            val nombre = etNombre.text.toString().trim()
+            val email = etEmail.text.toString().trim()
             val pass = etPass.text.toString()
             val rol = spinnerRol.selectedItem.toString()
 
-            if (nombre.isNotEmpty() && email.isNotEmpty() && pass.length >= 6) {
-                registrarUsuario(email, pass, nombre, rol)
-            } else {
-                Toast.makeText(this, "Completa los datos (Pass: mín. 6 carac.)", Toast.LENGTH_SHORT).show()
+            if (nombre.isEmpty() || email.isEmpty() || pass.length < 6) {
+                Toast.makeText(this, getString(R.string.register_validation_error), Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
             }
+            if (spinnerRol.selectedItemPosition == 0) {
+                Toast.makeText(this, getString(R.string.register_select_role), Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
+            registrarUsuario(email, pass, nombre, rol)
         }
 
         // 2. CONFIGURA EL CLICK DENTRO DE ONCREATE
