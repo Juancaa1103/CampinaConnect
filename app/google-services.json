@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "262734166441",
+    "project_id": "campinaconnect",
+    "storage_bucket": "campinaconnect.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:262734166441:android:5fa4a7c9b91cb086c1acb8",
+        "android_client_info": {
+          "package_name": "com.morillo.campinaconnect"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDaVQ5nxY-abWwaSYb-juAsvGkBfbFiFQY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

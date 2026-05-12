@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">CampinaConnect</string>
+    <string-array name="roles_array">
+        <item>Selecciona un rol</item>
+        <item>Cliente</item>
+        <item>Comercio</item>
+    </string-array>
+
+
+</resources>
