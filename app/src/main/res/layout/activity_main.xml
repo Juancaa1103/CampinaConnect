@@ -41,8 +41,10 @@
         app:layout_constraintBottom_toTopOf="@id/tvTitle"
         android:layout_marginTop="10dp"
         android:layout_height="150dp"
-        android:src="@drawable/logo_campinaconnect"
-        />
+        android:background="@null"
+        android:scaleType="fitCenter"
+        android:adjustViewBounds="true"
+        android:src="@drawable/logo_campinaconnect" />
 
     <EditText
         android:id="@+id/etEmail"

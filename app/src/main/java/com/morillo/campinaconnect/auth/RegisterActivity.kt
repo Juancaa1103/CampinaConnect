@@ -2,6 +2,7 @@ package com.morillo.campinaconnect.auth
 
 import android.content.Intent
 import android.os.Bundle
+import android.util.Log
 import android.widget.ArrayAdapter
 import android.widget.Button
 import android.widget.EditText
@@ -12,10 +13,10 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.auth.FirebaseAuthException
 import com.google.firebase.firestore.FirebaseFirestore
 import com.morillo.campinaconnect.MainActivity
 import com.morillo.campinaconnect.R
-// Se eliminó el import incompleto que tenías aquí
 
 class RegisterActivity : AppCompatActivity() {
 
@@ -78,28 +79,53 @@ class RegisterActivity : AppCompatActivity() {
 
     // 3. LA FUNCIÓN ESTÁ BIEN DECLARADA AQUÍ (ES UN MIEMBRO DE LA CLASE)
     private fun registrarUsuario(email: String, pass: String, nombre: String, rol: String) {
+        val btnRegistrar = findViewById<Button>(R.id.btnRegistrar)
+        btnRegistrar.isEnabled = false
+
         this.auth.createUserWithEmailAndPassword(email, pass).addOnCompleteListener { task ->
             if (task.isSuccessful) {
-                val userId = this.auth.currentUser?.uid
+                val userId = this.auth.currentUser?.uid ?: run {
+                    Toast.makeText(this, "Error: no se obtuvo UID", Toast.LENGTH_LONG).show()
+                    btnRegistrar.isEnabled = true
+                    return@addOnCompleteListener
+                }
                 val userMap = hashMapOf(
                     "nombre" to nombre,
                     "email" to email,
                     "rol" to rol,
                     "uid" to userId
                 )
-
-                if (userId != null) {
-                    this.db.collection("users").document(userId).set(userMap)
-                        .addOnSuccessListener {
-                            Toast.makeText(this, "¡Bienvenido, $nombre!", Toast.LENGTH_SHORT).show()
-                            finish()
+                this.db.collection("users").document(userId).set(userMap)
+                    .addOnSuccessListener {
+                        Toast.makeText(this, "¡Bienvenido, $nombre!", Toast.LENGTH_SHORT).show()
+                        finish()
+                    }
+                    .addOnFailureListener { e ->
+                        Log.e("RegisterActivity", "Firestore error", e)
+                        val msg = when {
+                            e.message?.contains("PERMISSION_DENIED") == true ->
+                                "Error: Reglas de Firestore denegadas. Consulta FIREBASE_SETUP.md"
+                            e.message?.contains("UNAVAILABLE") == true ->
+                                "Error: Sin conexión a internet"
+                            else -> "Error DB: ${e.message}"
                         }
-                        .addOnFailureListener { e ->
-                            Toast.makeText(this, "Error en DB: ${e.message}", Toast.LENGTH_SHORT).show()
-                        }
-                }
+                        Toast.makeText(this, msg, Toast.LENGTH_LONG).show()
+                        btnRegistrar.isEnabled = true
+                    }
             } else {
-                Toast.makeText(this, "Error: ${task.exception?.message}", Toast.LENGTH_LONG).show()
+                Log.e("RegisterActivity", "Auth error", task.exception)
+                val msg = when (val ex = task.exception) {
+                    is FirebaseAuthException -> when (ex.errorCode) {
+                        "ERROR_EMAIL_ALREADY_IN_USE" -> "Ese email ya está registrado"
+                        "ERROR_WEAK_PASSWORD" -> "Contraseña demasiado débil"
+                        "ERROR_INVALID_EMAIL" -> "Email no válido"
+                        "ERROR_NETWORK_REQUEST_FAILED" -> "Sin conexión a internet"
+                        else -> "Error auth (${ex.errorCode}): ${ex.message}"
+                    }
+                    else -> "Error: ${ex?.message}"
+                }
+                Toast.makeText(this, msg, Toast.LENGTH_LONG).show()
+                btnRegistrar.isEnabled = true
             }
         }
     }
