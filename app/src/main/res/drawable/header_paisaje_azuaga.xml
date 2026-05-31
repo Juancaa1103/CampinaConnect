@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="360dp"
+    android:height="140dp"
+    android:viewportWidth="360"
+    android:viewportHeight="140">
+
+    <!-- Cielo gradiente verde-oliva claro -->
+    <path
+        android:fillColor="#5B8A3E"
+        android:pathData="M0,0 L360,0 L360,140 L0,140 Z" />
+
+    <!-- Montañas/sierra al fondo -->
+    <path
+        android:fillColor="#3F6B2F"
+        android:pathData="M0,90 L40,70 L80,85 L130,55 L180,75 L230,60 L280,80 L330,65 L360,75 L360,140 L0,140 Z" />
+
+    <!-- Colinas en primer plano (más oscuras) -->
+    <path
+        android:fillColor="#2C4D21"
+        android:pathData="M0,115 L50,105 L100,118 L160,100 L220,115 L280,105 L340,120 L360,115 L360,140 L0,140 Z" />
+
+    <!-- Silueta de árbol/olivo a la izquierda -->
+    <path
+        android:fillColor="#1E3618"
+        android:pathData="M30,115 L30,105 L25,105 L28,98 L32,93 L36,98 L34,105 L33,105 L33,115 Z" />
+
+    <!-- Silueta de árbol/olivo a la derecha -->
+    <path
+        android:fillColor="#1E3618"
+        android:pathData="M310,118 L310,108 L304,108 L308,100 L312,94 L316,100 L314,108 L313,108 L313,118 Z" />
+
+    <!-- Sol sutil -->
+    <path
+        android:fillColor="#E89B1F"
+        android:fillAlpha="0.85"
+        android:pathData="M295,30 m-12,0 a12,12 0 1,0 24,0 a12,12 0 1,0 -24,0" />
+</vector>

@@ -1,10 +1,13 @@
 package com.morillo.campinaconnect.muro
 
+import android.net.Uri
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
+import android.widget.MediaController
 import android.widget.TextView
+import android.widget.VideoView
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 import com.google.firebase.firestore.FieldValue
@@ -19,13 +22,14 @@ class PublicacionesAdapter(
     private val items: MutableList<Publicacion>
 ) : RecyclerView.Adapter<PublicacionesAdapter.VH>() {
 
-    private val df = SimpleDateFormat("d MMM yyyy · HH:mm", Locale("es", "ES"))
+    private val df = SimpleDateFormat("d MMM yyyy · HH:mm", Locale.forLanguageTag("es-ES"))
 
     class VH(view: View) : RecyclerView.ViewHolder(view) {
         val comercio: TextView = view.findViewById(R.id.tv_comercio)
         val fecha: TextView = view.findViewById(R.id.tv_fecha)
         val texto: TextView = view.findViewById(R.id.tv_texto)
         val imagen: ImageView = view.findViewById(R.id.iv_imagen)
+        val video: VideoView = view.findViewById(R.id.vv_video)
         val like: ImageView = view.findViewById(R.id.iv_like)
         val likes: TextView = view.findViewById(R.id.tv_likes)
     }
@@ -41,12 +45,30 @@ class PublicacionesAdapter(
         holder.comercio.text = p.comercioNombre
         holder.fecha.text = p.fecha?.toDate()?.let { df.format(it) } ?: ""
         holder.texto.text = p.texto
-        if (p.imagenUrl.isNotBlank()) {
-            holder.imagen.visibility = View.VISIBLE
-            Glide.with(holder.imagen).load(p.imagenUrl).centerCrop().into(holder.imagen)
-        } else {
-            holder.imagen.visibility = View.GONE
+
+        // Render condicional de la media: prioriza vídeo si existe, luego imagen.
+        when {
+            p.videoUrl.isNotBlank() -> {
+                holder.imagen.visibility = View.GONE
+                holder.video.visibility = View.VISIBLE
+                holder.video.setVideoURI(Uri.parse(p.videoUrl))
+                val controller = MediaController(holder.video.context).apply {
+                    setAnchorView(holder.video)
+                }
+                holder.video.setMediaController(controller)
+                holder.video.setOnPreparedListener { mp -> mp.isLooping = false }
+            }
+            p.imagenUrl.isNotBlank() -> {
+                holder.video.visibility = View.GONE
+                holder.imagen.visibility = View.VISIBLE
+                Glide.with(holder.imagen).load(p.imagenUrl).into(holder.imagen)
+            }
+            else -> {
+                holder.imagen.visibility = View.GONE
+                holder.video.visibility = View.GONE
+            }
         }
+
         holder.likes.text = p.likes.toString()
         holder.like.setOnClickListener { toggleLike(p, holder) }
     }

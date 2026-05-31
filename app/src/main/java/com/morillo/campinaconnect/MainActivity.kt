@@ -23,6 +23,9 @@ class MainActivity : AppCompatActivity() {
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        // Cambia del tema de splash al tema normal de la app
+        // (el splash se muestra durante la inicialización del proceso).
+        setTheme(R.style.Theme_CampinaConnect)
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContentView(R.layout.activity_main)

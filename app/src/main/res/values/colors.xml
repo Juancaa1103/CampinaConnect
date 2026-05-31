@@ -3,11 +3,11 @@
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
 
-    <!-- Brand CampiñaConnect -->
-    <color name="brand_primary">#2E7D32</color>
-    <color name="brand_primary_dark">#1B5E20</color>
-    <color name="brand_secondary">#4CAF50</color>
-    <color name="brand_accent">#FFB300</color>
+    <!-- Brand CampiñaConnect — verde oliva oscuro, guiño a la Campiña -->
+    <color name="brand_primary">#355A26</color>
+    <color name="brand_primary_dark">#23401A</color>
+    <color name="brand_secondary">#5B8A3E</color>
+    <color name="brand_accent">#E89B1F</color>
 
     <!-- Texto y fondos -->
     <color name="text_primary">#212121</color>

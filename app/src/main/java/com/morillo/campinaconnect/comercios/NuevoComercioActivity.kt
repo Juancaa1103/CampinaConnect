@@ -33,7 +33,7 @@ class NuevoComercioActivity : AppCompatActivity() {
         if (result.resultCode == Activity.RESULT_OK) {
             logoUri = result.data?.data
             logoUri?.let {
-                Glide.with(this).load(it).centerCrop().into(ivLogo)
+                Glide.with(this).load(it).into(ivLogo)
             }
         }
     }

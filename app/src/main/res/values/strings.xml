@@ -1,10 +1,10 @@
 <resources>
     <string name="app_name">CampiñaConnect</string>
-    <string name="app_tagline">El comercio de Azuaga en tu mano</string>
+    <string name="app_tagline">El comercio de la Campiña Sur en tu mano</string>
 
     <!-- Roles -->
     <string-array name="roles_array">
-        <item>Selecciona un rol</item>
+        <item>¿Vienes a comprar o a vender?</item>
         <item>Cliente</item>
         <item>Comercio</item>
     </string-array>
@@ -17,13 +17,13 @@
 
     <!-- Auth -->
     <string name="login_title">CampiñaConnect</string>
-    <string name="login_subtitle">El comercio de Azuaga en tu mano</string>
+    <string name="login_subtitle">El comercio de la Campiña Sur en tu mano</string>
     <string name="login_email_hint">Correo electrónico</string>
     <string name="login_password_hint">Contraseña</string>
     <string name="login_button">ENTRAR</string>
     <string name="login_go_to_register">¿Eres un nuevo comercio? Regístrate aquí</string>
-    <string name="login_welcome">¡Bienvenido de nuevo!</string>
-    <string name="login_fields_required">Por favor, rellena todos los campos</string>
+    <string name="login_welcome">¡Bienvenido de vuelta a la Campiña!</string>
+    <string name="login_fields_required">Eh, faltan datos por rellenar</string>
 
     <!-- Registro -->
     <string name="register_title">Únete a CampiñaConnect</string>
@@ -32,37 +32,45 @@
     <string name="register_password_hint">Contraseña (mín. 6 caracteres)</string>
     <string name="register_button">CREAR CUENTA</string>
     <string name="register_back">&lt;</string>
-    <string name="register_validation_error">Completa los datos (Pass: mín. 6 carac.)</string>
-    <string name="register_select_role">Debes seleccionar un rol</string>
+    <string name="register_validation_error">Faltan datos. La contraseña necesita al menos 6 caracteres</string>
+    <string name="register_select_role">Antes dinos quién eres: cliente o comercio</string>
+    <string name="register_welcome">¡Bienvenido a la Campiña digital, %1$s!</string>
 
     <!-- Comercios -->
-    <string name="comercios_title">Comercios de Azuaga</string>
-    <string name="comercios_empty">Aún no hay comercios registrados</string>
-    <string name="comercios_nuevo">Registrar mi comercio</string>
+    <string name="comercios_title">Comercios de la Campiña</string>
+    <string name="comercios_empty">La Campiña Sur te está esperando. Sé el primero en abrir tu tienda</string>
+    <string name="comercios_empty_buscar">Por aquí aún no hay nadie así. ¿Te animas a abrir tú?</string>
+    <string name="comercios_buscar_hint">Buscar por nombre o tipo</string>
+    <string name="comercios_nuevo">Pon mi comercio en la Campiña</string>
     <string name="comercio_nombre_hint">Nombre del comercio</string>
     <string name="comercio_tipo_hint">Tipo (Frutería, Bar, Ferretería…)</string>
     <string name="comercio_direccion_hint">Dirección</string>
     <string name="comercio_telefono_hint">Teléfono de contacto</string>
-    <string name="comercio_descripcion_hint">Descripción del comercio</string>
-    <string name="comercio_guardar">Guardar comercio</string>
+    <string name="comercio_descripcion_hint">¿Qué hace especial a tu comercio?</string>
+    <string name="comercio_guardar">Poner en el mapa</string>
     <string name="comercio_subir_logo">Subir logo</string>
+    <string name="comercio_guardado">Tu comercio ya está en el mapa de la Campiña</string>
 
     <!-- Muro -->
-    <string name="muro_title">Muro de novedades</string>
-    <string name="muro_empty">Aún no hay publicaciones</string>
+    <string name="muro_title">Lo que se cuece en la Campiña</string>
+    <string name="muro_empty">Aún no se cuece nada. Vuelve mañana o sé el primero en publicar</string>
     <string name="muro_nueva">Nueva publicación</string>
-    <string name="publicacion_texto_hint">¿Qué quieres compartir con tus clientes?</string>
-    <string name="publicacion_publicar">Publicar</string>
-    <string name="publicacion_adjuntar">Adjuntar imagen</string>
+    <string name="publicacion_texto_hint">Cuéntale a la Campiña qué hay hoy en tu tienda</string>
+    <string name="publicacion_publicar">Compartir con la Campiña</string>
+    <string name="publicacion_adjuntar">Foto o vídeo</string>
+    <string name="publicacion_quitar_media">Quitar</string>
+    <string name="publicacion_publicada">Listo. Tus vecinos ya pueden verlo</string>
+    <string name="publicaciones_recientes">Publicaciones recientes</string>
+    <string name="publicaciones_empty_comercio">Este comercio todavía no ha publicado nada</string>
 
     <!-- Perfil -->
     <string name="perfil_title">Mi perfil</string>
-    <string name="perfil_cerrar_sesion">Cerrar sesión</string>
+    <string name="perfil_cerrar_sesion">Hasta luego</string>
     <string name="perfil_rol_cliente">Cuenta de cliente</string>
     <string name="perfil_rol_comercio">Cuenta de comercio</string>
 
     <!-- Errores comunes -->
-    <string name="error_generic">Ha ocurrido un error</string>
-    <string name="error_sin_conexion">Sin conexión a internet</string>
-    <string name="error_solo_comercios">Solo cuentas de comercio pueden hacer esto</string>
+    <string name="error_generic">Algo se ha torcido. Inténtalo en un minuto</string>
+    <string name="error_sin_conexion">Parece que estás sin conexión</string>
+    <string name="error_solo_comercios">Solo los comercios pueden hacer esto</string>
 </resources>

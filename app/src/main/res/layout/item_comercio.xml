@@ -12,8 +12,10 @@
         android:id="@+id/iv_logo"
         android:layout_width="64dp"
         android:layout_height="64dp"
-        android:background="@color/divider"
-        android:scaleType="centerCrop"
+        android:adjustViewBounds="true"
+        android:background="@color/white"
+        android:padding="4dp"
+        android:scaleType="fitCenter"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent" />
 

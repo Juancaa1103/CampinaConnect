@@ -34,7 +34,7 @@ class ComerciosAdapter(
         holder.tipo.text = c.tipo
         holder.direccion.text = c.direccion
         if (c.logoUrl.isNotBlank()) {
-            Glide.with(holder.logo).load(c.logoUrl).centerCrop().into(holder.logo)
+            Glide.with(holder.logo).load(c.logoUrl).into(holder.logo)
         } else {
             holder.logo.setImageResource(R.drawable.ic_comercios)
         }
