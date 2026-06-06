@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Rediseño CampiñaConnect · Design System</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --earth: #7A4F2D;
+  --olive: #4A5C2A;
+  --olive-dark: #2F3D1A;
+  --olive-light: #5B8A3E;
+  --ocre: #C8901F;
+  --stone: #E6D9C2;
+  --cream: #EFE4D0;
+  --smoke: #231C10;
+  --white: #FFFFFF;
+  --text-secondary: #5A4F45;
+  --divider: #D4C8B5;
+  --error: #C44A3B;
+  --shadow: 0 4px 16px rgba(35, 28, 16, 0.08);
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: var(--cream);
+  color: var(--smoke);
+  line-height: 1.5;
+  padding: 40px 20px;
+}
+
+.container { max-width: 1400px; margin: 0 auto; }
+
+/* ════════ HEADER ════════ */
+.hero {
+  background: linear-gradient(135deg, var(--olive) 0%, var(--olive-dark) 100%);
+  color: var(--cream);
+  padding: 60px 40px;
+  border-radius: 32px;
+  margin-bottom: 60px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: ''; position: absolute; top: -50px; right: -50px;
+  width: 200px; height: 200px; border-radius: 50%;
+  background: var(--ocre); opacity: 0.15;
+}
+.hero h1 {
+  font-family: 'Georgia', serif;
+  font-size: 48px; font-weight: 700; margin-bottom: 12px;
+}
+.hero h1 .accent { color: var(--ocre); font-style: italic; }
+.hero p { font-size: 18px; opacity: 0.9; max-width: 700px; }
+.hero .meta {
+  margin-top: 24px; padding-top: 24px;
+  border-top: 1px solid rgba(255,255,255,0.2);
+  display: flex; gap: 32px; flex-wrap: wrap; font-size: 14px;
+}
+.hero .meta span strong { color: var(--ocre); display: block; font-size: 22px; margin-bottom: 2px; }
+
+/* ════════ SECTION ════════ */
+.section {
+  background: var(--white);
+  border-radius: 24px;
+  padding: 40px;
+  margin-bottom: 40px;
+  box-shadow: var(--shadow);
+}
+.section h2 {
+  font-family: 'Georgia', serif;
+  font-size: 32px; color: var(--olive-dark);
+  margin-bottom: 8px; font-weight: 700;
+}
+.section .subtitle {
+  color: var(--text-secondary); font-size: 15px;
+  margin-bottom: 32px; font-style: italic;
+}
+
+/* ════════ PALETA ════════ */
+.palette { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 16px; }
+.color-card {
+  border-radius: 16px; overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+.color-swatch { height: 100px; }
+.color-info { padding: 12px 16px; background: var(--white); }
+.color-info strong { display: block; font-size: 14px; margin-bottom: 4px; }
+.color-info code { font-size: 12px; color: var(--text-secondary); font-family: 'Courier New', monospace; }
+
+/* ════════ COMPONENTES ════════ */
+.components { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px; }
+.comp-card {
+  background: var(--cream);
+  border-radius: 16px; padding: 24px;
+  border: 1px solid var(--divider);
+}
+.comp-card h4 {
+  font-size: 13px; color: var(--ocre); text-transform: uppercase;
+  letter-spacing: 0.5px; margin-bottom: 16px; font-weight: 600;
+}
+
+/* Mocks de componentes */
+.btn-tierra {
+  background: var(--earth); color: var(--cream); border: none;
+  padding: 14px 28px; border-radius: 16px; font-size: 15px;
+  font-weight: 500; cursor: pointer; width: 100%;
+}
+.btn-tonal {
+  background: var(--stone); color: var(--smoke); border: none;
+  padding: 14px 28px; border-radius: 16px; font-size: 15px;
+  font-weight: 500; cursor: pointer; width: 100%;
+}
+.input-mock {
+  background: var(--white); border: 1px solid var(--stone);
+  border-radius: 16px; padding: 14px 18px; font-size: 14px;
+  color: var(--smoke);
+}
+.input-mock.focused { border: 2px solid var(--earth); padding: 13px 17px; }
+.chip-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.chip {
+  background: var(--white); border: 1px solid var(--stone);
+  border-radius: 22px; padding: 8px 16px; font-size: 13px;
+  font-weight: 500; color: var(--smoke);
+}
+.chip.active { background: var(--ocre); color: var(--cream); border-color: var(--ocre); }
+.fab-mock {
+  width: 56px; height: 56px; border-radius: 18px;
+  background: var(--earth); color: var(--cream);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 28px; box-shadow: 0 4px 12px rgba(122,79,45,0.4);
+  margin: 0 auto;
+}
+.toggle-group {
+  display: flex; background: var(--stone); border-radius: 14px;
+  padding: 4px; gap: 4px;
+}
+.toggle-btn {
+  flex: 1; padding: 10px; border-radius: 10px; text-align: center;
+  font-size: 13px; font-weight: 500; cursor: pointer;
+}
+.toggle-btn.active { background: var(--ocre); color: var(--cream); }
+
+/* ════════ MOCKUPS DE PANTALLAS ════════ */
+.phones {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 32px; justify-items: center;
+}
+.phone-wrapper { text-align: center; }
+.phone-wrapper .phone-label {
+  margin-top: 16px; font-weight: 600; color: var(--olive-dark);
+  font-size: 15px;
+}
+.phone-wrapper .phone-status {
+  font-size: 11px; color: var(--text-secondary);
+  margin-top: 4px; font-style: italic;
+}
+
+.phone {
+  width: 320px; height: 680px;
+  background: #000; border-radius: 40px;
+  padding: 12px; box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+}
+.screen {
+  width: 100%; height: 100%; border-radius: 30px;
+  overflow: hidden; position: relative;
+  background: var(--cream);
+  font-size: 14px;
+}
+.notch {
+  position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+  width: 110px; height: 22px; background: #000;
+  border-radius: 0 0 14px 14px; z-index: 100;
+}
+
+/* SCREEN: LOGIN */
+.s-login .header-smoke {
+  background: var(--smoke); height: 220px;
+  border-radius: 0 0 32px 32px;
+  display: flex; flex-direction: column; align-items: center;
+  justify-content: center; color: var(--cream);
+  padding-top: 30px;
+}
+.s-login .logo-circle {
+  width: 70px; height: 70px; border-radius: 50%;
+  background: var(--ocre); display: flex; align-items: center;
+  justify-content: center; font-size: 30px; margin-bottom: 12px;
+}
+.s-login .header-smoke h2 {
+  font-family: Georgia, serif; font-size: 22px; font-weight: 700;
+}
+.s-login .header-smoke p { font-size: 12px; opacity: 0.7; margin-top: 4px; }
+.s-login .form-card {
+  margin: -40px 16px 0;
+  background: var(--white); border-radius: 20px;
+  padding: 22px 18px;
+  box-shadow: 0 6px 24px rgba(35,28,16,0.08);
+}
+.s-login .input-line {
+  background: var(--cream); border-radius: 14px;
+  padding: 13px 14px; margin-bottom: 12px;
+  display: flex; align-items: center; gap: 10px; font-size: 13px;
+}
+.s-login .input-line.focused { border: 1.5px solid var(--earth); }
+.s-login .input-icon { color: var(--earth); font-size: 16px; }
+.s-login .btn {
+  background: var(--earth); color: var(--cream); border: none;
+  padding: 14px; border-radius: 14px; width: 100%;
+  font-weight: 600; margin-top: 6px; font-size: 14px;
+}
+.s-login .link { text-align: center; margin-top: 14px; font-size: 12px; color: var(--earth); font-weight: 500; }
+
+/* SCREEN: REGISTER */
+.s-register .header-smoke {
+  background: var(--smoke); height: 180px;
+  border-radius: 0 0 32px 32px;
+  padding: 50px 20px 20px; color: var(--cream);
+}
+.s-register .back-btn { font-size: 20px; margin-bottom: 12px; }
+.s-register .header-smoke h2 { font-family: Georgia, serif; font-size: 22px; font-weight: 700; }
+.s-register .header-smoke p { font-size: 12px; opacity: 0.7; margin-top: 4px; }
+.s-register .form-card {
+  margin: -30px 16px 0;
+  background: var(--white); border-radius: 20px;
+  padding: 18px;
+  box-shadow: 0 6px 24px rgba(35,28,16,0.08);
+}
+.s-register .label { font-size: 11px; font-weight: 700; color: var(--smoke); margin-bottom: 6px; }
+.s-register .toggle-rol {
+  display: flex; gap: 6px; margin-bottom: 14px;
+}
+.s-register .toggle-rol .btn-toggle {
+  flex: 1; padding: 10px; border-radius: 12px;
+  text-align: center; font-size: 12px; font-weight: 500;
+  border: 1px solid var(--stone);
+}
+.s-register .toggle-rol .btn-toggle.active {
+  background: var(--ocre); color: var(--cream); border-color: var(--ocre);
+}
+.s-register .input-mini {
+  background: var(--cream); border-radius: 12px;
+  padding: 11px 13px; margin-bottom: 9px; font-size: 12px;
+  color: var(--text-secondary);
+}
+.s-register .btn {
+  background: var(--earth); color: var(--cream); border: none;
+  padding: 12px; border-radius: 14px; width: 100%;
+  font-weight: 600; margin-top: 6px; font-size: 13px;
+}
+
+/* SCREEN: HOME/MURO */
+.s-muro .header-olive {
+  background: var(--olive); height: 170px;
+  border-radius: 0 0 32px 32px;
+  padding: 50px 20px 0;
+  color: var(--cream);
+  position: relative;
+}
+.s-muro .header-olive .saludo {
+  font-size: 15px; opacity: 0.9;
+}
+.s-muro .header-olive .nombre {
+  font-family: Georgia, serif; font-size: 22px;
+  font-style: italic; font-weight: 700; color: var(--ocre);
+  display: inline; margin-left: 6px;
+}
+.s-muro .header-olive .subtitulo {
+  font-size: 12px; opacity: 0.7; margin-top: 6px;
+}
+.s-muro .chips-row {
+  position: absolute; bottom: -18px; left: 0; right: 0;
+  display: flex; gap: 6px; padding: 0 16px;
+  overflow-x: auto;
+}
+.s-muro .chip-mini {
+  background: var(--white); border: 1px solid var(--stone);
+  border-radius: 22px; padding: 8px 14px; font-size: 11px;
+  font-weight: 500; white-space: nowrap;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+}
+.s-muro .chip-mini.active { background: var(--ocre); color: var(--cream); border-color: var(--ocre); }
+.s-muro .feed { padding: 36px 14px 80px; }
+.s-muro .post-card {
+  background: var(--white); border-radius: 16px;
+  margin-bottom: 12px; position: relative;
+  padding: 14px 14px 14px 18px;
+  box-shadow: 0 2px 8px rgba(35,28,16,0.06);
+  overflow: hidden;
+}
+.s-muro .post-card::before {
+  content: ''; position: absolute; top: 0; bottom: 0; left: 0;
+  width: 4px; background: var(--earth);
+}
+.s-muro .post-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.s-muro .avatar {
+  width: 40px; height: 40px; border-radius: 50%;
+  background: var(--ocre); color: var(--cream);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+}
+.s-muro .post-head .nombre-com { font-weight: 700; font-size: 13px; }
+.s-muro .post-head .fecha { font-size: 10px; color: var(--text-secondary); }
+.s-muro .post-text { font-size: 12px; color: var(--smoke); margin: 8px 0; }
+.s-muro .post-img {
+  width: 100%; height: 110px; border-radius: 12px;
+  background: linear-gradient(135deg, var(--stone), var(--earth));
+}
+.s-muro .post-foot { margin-top: 10px; display: flex; align-items: center; gap: 6px; }
+.s-muro .like { color: var(--error); font-size: 16px; }
+.s-muro .like-count { font-size: 12px; font-weight: 500; }
+.s-muro .fab {
+  position: absolute; bottom: 90px; right: 20px;
+  width: 52px; height: 52px; border-radius: 18px;
+  background: var(--earth); color: var(--cream);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 26px; box-shadow: 0 4px 14px rgba(122,79,45,0.4);
+}
+.s-muro .bottom-nav {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  background: var(--white); border-radius: 24px 24px 0 0;
+  padding: 12px 0; display: flex; justify-content: space-around;
+  box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+}
+.s-muro .bottom-nav .nav-item {
+  text-align: center; font-size: 9px; color: var(--text-secondary);
+  flex: 1; padding: 4px 0;
+}
+.s-muro .bottom-nav .nav-item.active { color: var(--olive); font-weight: 600; }
+.s-muro .bottom-nav .nav-item.active .ico {
+  background: rgba(200,144,31,0.2);
+  border-radius: 14px; padding: 6px 16px;
+}
+.s-muro .bottom-nav .ico { font-size: 16px; display: block; margin-bottom: 2px; }
+
+/* SCREEN: MAPA */
+.s-map .map-header {
+  background: var(--smoke); height: 120px;
+  border-radius: 0 0 32px 32px;
+  padding: 50px 20px 0;
+  color: var(--cream); position: relative; z-index: 2;
+}
+.s-map .map-header h2 {
+  font-family: Georgia, serif; font-size: 22px; font-weight: 700;
+}
+.s-map .map-header p { font-size: 12px; opacity: 0.6; margin-top: 2px; }
+.s-map .pin-icon {
+  position: absolute; top: 80px; right: 24px;
+  color: var(--ocre); font-size: 18px;
+}
+.s-map .map-bg {
+  height: 280px;
+  background:
+    linear-gradient(180deg, rgba(74,92,42,0.05) 0%, rgba(74,92,42,0.1) 100%),
+    repeating-linear-gradient(45deg, var(--stone), var(--stone) 12px, var(--cream) 12px, var(--cream) 24px);
+  position: relative;
+}
+.s-map .marker {
+  position: absolute;
+  width: 26px; height: 26px; border-radius: 50% 50% 50% 0;
+  background: var(--ocre);
+  transform: rotate(-45deg);
+  border: 2px solid var(--cream);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+.s-map .marker.m1 { top: 60px; left: 70px; }
+.s-map .marker.m2 { top: 100px; right: 90px; }
+.s-map .marker.m3 { top: 160px; left: 50%; transform: translateX(-50%) rotate(-45deg); }
+.s-map .marker.m4 { top: 200px; left: 90px; }
+
+.s-map .sheet {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  background: var(--cream); border-radius: 28px 28px 0 0;
+  padding: 12px 0 90px;
+  box-shadow: 0 -4px 20px rgba(0,0,0,0.1);
+  z-index: 3;
+}
+.s-map .handle {
+  width: 48px; height: 5px; background: var(--stone);
+  border-radius: 3px; margin: 0 auto 14px;
+}
+.s-map .sheet h3 {
+  font-family: Georgia, serif; font-size: 20px;
+  margin-left: 20px; color: var(--smoke); font-weight: 700;
+}
+.s-map .sheet .cuenta {
+  font-size: 11px; color: var(--text-secondary);
+  margin-left: 20px; margin-top: 2px;
+}
+.s-map .cercano {
+  margin: 12px 14px;
+  background: var(--white); border-radius: 16px;
+  padding: 10px 12px; display: flex; align-items: center; gap: 10px;
+  border: 1px solid var(--divider);
+}
+.s-map .cercano .ava {
+  width: 38px; height: 38px; border-radius: 50%;
+  background: var(--stone);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+}
+.s-map .cercano .info { flex: 1; }
+.s-map .cercano .name { font-size: 12px; font-weight: 700; }
+.s-map .cercano .tipo { font-size: 10px; color: var(--text-secondary); }
+.s-map .cercano .dist {
+  background: var(--cream); padding: 4px 10px; border-radius: 16px;
+  font-size: 10px; font-weight: 700; color: var(--earth);
+  border: 1px solid var(--stone);
+}
+.s-map .bottom-nav {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  background: var(--white); border-radius: 24px 24px 0 0;
+  padding: 10px 0; display: flex; justify-content: space-around;
+  z-index: 4;
+  box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+}
+.s-map .bottom-nav .nav-item {
+  text-align: center; font-size: 9px; color: var(--text-secondary); flex: 1;
+}
+.s-map .bottom-nav .nav-item.active { color: var(--olive); font-weight: 600; }
+.s-map .bottom-nav .ico { font-size: 16px; display: block; margin-bottom: 2px; }
+
+/* ════════ ESTADO / PENDIENTE ════════ */
+.status-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+}
+.status-box {
+  padding: 24px; border-radius: 16px;
+}
+.status-box.done {
+  background: rgba(74,92,42,0.08); border-left: 4px solid var(--olive);
+}
+.status-box.pending {
+  background: rgba(200,144,31,0.08); border-left: 4px solid var(--ocre);
+}
+.status-box h3 {
+  font-family: Georgia, serif; margin-bottom: 16px;
+  color: var(--smoke); font-size: 20px;
+}
+.status-box ul { list-style: none; }
+.status-box li {
+  padding: 8px 0; font-size: 14px; display: flex; align-items: center; gap: 10px;
+}
+.status-box li::before {
+  display: inline-block; width: 18px; text-align: center; font-weight: 700;
+}
+.status-box.done li::before { content: '✓'; color: var(--olive); }
+.status-box.pending li::before { content: '○'; color: var(--ocre); }
+
+/* Footer */
+.footer {
+  text-align: center; color: var(--text-secondary);
+  margin-top: 60px; padding: 20px;
+  font-size: 13px; font-style: italic;
+}
+
+@media (max-width: 700px) {
+  .status-grid { grid-template-columns: 1fr; }
+  .hero h1 { font-size: 32px; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- ════════ HERO ════════ -->
+  <div class="hero">
+    <h1>Rediseño <span class="accent">CampiñaConnect</span> 2.0</h1>
+    <p>Sistema visual cálido y artesanal con identidad local extremeña. Paleta tierra-oliva-ocre, esquinas suaves 16dp, tipografía serif para títulos.</p>
+    <div class="meta">
+      <span><strong>6</strong>colores brand</span>
+      <span><strong>16dp</strong>border-radius global</span>
+      <span><strong>4</strong>pantallas rediseñadas</span>
+      <span><strong>7</strong>pendientes</span>
+    </div>
+  </div>
+
+  <!-- ════════ PALETA ════════ -->
+  <div class="section">
+    <h2>Paleta cromática</h2>
+    <p class="subtitle">Inspirada en los olivos, la tierra y los ocres de la Campiña Sur</p>
+    <div class="palette">
+      <div class="color-card">
+        <div class="color-swatch" style="background: #7A4F2D"></div>
+        <div class="color-info"><strong>Tierra</strong><code>#7A4F2D</code></div>
+      </div>
+      <div class="color-card">
+        <div class="color-swatch" style="background: #4A5C2A"></div>
+        <div class="color-info"><strong>Oliva (Primary)</strong><code>#4A5C2A</code></div>
+      </div>
+      <div class="color-card">
+        <div class="color-swatch" style="background: #2F3D1A"></div>
+        <div class="color-info"><strong>Oliva oscuro</strong><code>#2F3D1A</code></div>
+      </div>
+      <div class="color-card">
+        <div class="color-swatch" style="background: #C8901F"></div>
+        <div class="color-info"><strong>Ocre (Acento)</strong><code>#C8901F</code></div>
+      </div>
+      <div class="color-card">
+        <div class="color-swatch" style="background: #E6D9C2"></div>
+        <div class="color-info"><strong>Piedra</strong><code>#E6D9C2</code></div>
+      </div>
+      <div class="color-card">
+        <div class="color-swatch" style="background: #EFE4D0"></div>
+        <div class="color-info"><strong>Crema (Fondo)</strong><code>#EFE4D0</code></div>
+      </div>
+      <div class="color-card">
+        <div class="color-swatch" style="background: #231C10"></div>
+        <div class="color-info"><strong>Humo</strong><code>#231C10</code></div>
+      </div>
+      <div class="color-card">
+        <div class="color-swatch" style="background: #C44A3B"></div>
+        <div class="color-info"><strong>Error (terracota)</strong><code>#C44A3B</code></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════ COMPONENTES ════════ -->
+  <div class="section">
+    <h2>Componentes</h2>
+    <p class="subtitle">Botones, inputs, chips y tarjetas — todos a 16dp de radius</p>
+    <div class="components">
+
+      <div class="comp-card">
+        <h4>Botón principal</h4>
+        <button class="btn-tierra">Crear cuenta</button>
+        <p style="font-size: 12px; color: var(--text-secondary); margin-top: 12px;">Fondo tierra · texto crema · radius 16dp</p>
+      </div>
+
+      <div class="comp-card">
+        <h4>Botón tonal</h4>
+        <button class="btn-tonal">Cancelar</button>
+        <p style="font-size: 12px; color: var(--text-secondary); margin-top: 12px;">Fondo piedra · texto humo · radius 16dp</p>
+      </div>
+
+      <div class="comp-card">
+        <h4>Input normal</h4>
+        <div class="input-mock">Nombre del comercio</div>
+        <p style="font-size: 12px; color: var(--text-secondary); margin-top: 12px;">Borde piedra · radius 16dp</p>
+      </div>
+
+      <div class="comp-card">
+        <h4>Input con foco</h4>
+        <div class="input-mock focused">Frutería Pepe</div>
+        <p style="font-size: 12px; color: var(--text-secondary); margin-top: 12px;">Borde tierra al focus</p>
+      </div>
+
+      <div class="comp-card">
+        <h4>Toggle Cliente/Comerciante</h4>
+        <div class="toggle-group">
+          <div class="toggle-btn">Cliente</div>
+          <div class="toggle-btn active">Comerciante</div>
+        </div>
+        <p style="font-size: 12px; color: var(--text-secondary); margin-top: 12px;">Activo en ocre</p>
+      </div>
+
+      <div class="comp-card">
+        <h4>Chips de categoría</h4>
+        <div class="chip-row">
+          <div class="chip active">Todo</div>
+          <div class="chip">Alimentos</div>
+          <div class="chip">Bares</div>
+          <div class="chip">Servicios</div>
+        </div>
+        <p style="font-size: 12px; color: var(--text-secondary); margin-top: 12px;">Activo en ocre · resto piedra</p>
+      </div>
+
+      <div class="comp-card">
+        <h4>Floating Action Button</h4>
+        <div class="fab-mock">+</div>
+        <p style="font-size: 12px; color: var(--text-secondary); margin-top: 12px;">Tierra con esquinas 18dp</p>
+      </div>
+
+      <div class="comp-card">
+        <h4>Avatar circular</h4>
+        <div style="display: flex; gap: 12px; align-items: center;">
+          <div style="width: 44px; height: 44px; border-radius: 50%; background: var(--ocre); display: flex; align-items: center; justify-content: center; color: var(--cream);">🏪</div>
+          <div style="width: 44px; height: 44px; border-radius: 50%; background: var(--stone); display: flex; align-items: center; justify-content: center;">🥖</div>
+          <div style="width: 44px; height: 44px; border-radius: 50%; background: var(--earth); display: flex; align-items: center; justify-content: center; color: var(--cream);">👤</div>
+        </div>
+        <p style="font-size: 12px; color: var(--text-secondary); margin-top: 12px;">Ocre · piedra · tierra</p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ════════ TIPOGRAFÍA ════════ -->
+  <div class="section">
+    <h2>Tipografía</h2>
+    <p class="subtitle">Serif para títulos (calidez), Sans-serif para cuerpo (legibilidad)</p>
+    <div style="display: grid; gap: 20px;">
+      <div>
+        <div style="font-family: Georgia, serif; font-size: 36px; font-weight: 700; color: var(--olive-dark);">CampiñaConnect</div>
+        <code style="color: var(--text-secondary);">Title · serif bold · 28-36sp · color olive_dark</code>
+      </div>
+      <div>
+        <div style="font-family: Georgia, serif; font-style: italic; font-size: 24px; font-weight: 700; color: var(--ocre);">Juan Carlos</div>
+        <code style="color: var(--text-secondary);">Saludo · serif italic bold · 22sp · color ocre</code>
+      </div>
+      <div>
+        <div style="font-family: sans-serif; font-weight: 500; font-size: 16px; color: var(--smoke);">Tu comercio ya está en el mapa</div>
+        <code style="color: var(--text-secondary);">Subtitle · sans-serif medium · 16sp · color smoke</code>
+      </div>
+      <div>
+        <div style="font-family: sans-serif; font-size: 14px; color: var(--smoke);">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cuéntale a Azuaga qué hay hoy en tu tienda.</div>
+        <code style="color: var(--text-secondary);">Body · sans-serif · 14sp · color smoke</code>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════ PANTALLAS REDISEÑADAS ════════ -->
+  <div class="section">
+    <h2>Pantallas rediseñadas</h2>
+    <p class="subtitle">Estado actual: 4 pantallas completas con el nuevo sistema visual</p>
+
+    <div class="phones">
+
+      <!-- ────── LOGIN ────── -->
+      <div class="phone-wrapper">
+        <div class="phone">
+          <div class="screen s-login">
+            <div class="notch"></div>
+            <div class="header-smoke">
+              <div class="logo-circle">🌾</div>
+              <h2>CampiñaConnect</h2>
+              <p>El comercio de la Campiña en tu mano</p>
+            </div>
+            <div class="form-card">
+              <div class="input-line focused">
+                <span class="input-icon">✉</span>
+                <span>maria@gmail.com</span>
+              </div>
+              <div class="input-line">
+                <span class="input-icon">🔒</span>
+                <span>••••••••</span>
+              </div>
+              <button class="btn">Entrar</button>
+              <div class="link">¿Nuevo aquí? Regístrate</div>
+            </div>
+          </div>
+        </div>
+        <div class="phone-label">1 · Login</div>
+        <div class="phone-status">Header humo · card flotante · botón tierra</div>
+      </div>
+
+      <!-- ────── REGISTRO ────── -->
+      <div class="phone-wrapper">
+        <div class="phone">
+          <div class="screen s-register">
+            <div class="notch"></div>
+            <div class="header-smoke">
+              <div class="back-btn">‹</div>
+              <h2>Únete a CampiñaConnect</h2>
+              <p>Crea tu cuenta y empieza a usar la app</p>
+            </div>
+            <div class="form-card">
+              <div class="label">Soy</div>
+              <div class="toggle-rol">
+                <div class="btn-toggle">👤 Cliente</div>
+                <div class="btn-toggle active">🏪 Comerciante</div>
+              </div>
+              <div class="input-mini">Nombre completo</div>
+              <div class="input-mini">Correo electrónico</div>
+              <div class="input-mini">Contraseña</div>
+              <button class="btn">Crear cuenta</button>
+            </div>
+          </div>
+        </div>
+        <div class="phone-label">2 · Registro</div>
+        <div class="phone-status">Toggle Cliente/Comerciante con ocre activo</div>
+      </div>
+
+      <!-- ────── MURO ────── -->
+      <div class="phone-wrapper">
+        <div class="phone">
+          <div class="screen s-muro">
+            <div class="notch"></div>
+            <div class="header-olive">
+              <div><span class="saludo">Hola,</span><span class="nombre">María!</span></div>
+              <div class="subtitulo">Lo que se cuece en la Campiña</div>
+              <div class="chips-row">
+                <div class="chip-mini active">Todo</div>
+                <div class="chip-mini">Alimentos</div>
+                <div class="chip-mini">Artesanía</div>
+                <div class="chip-mini">Servicios</div>
+              </div>
+            </div>
+            <div class="feed">
+              <div class="post-card">
+                <div class="post-head">
+                  <div class="avatar">🏪</div>
+                  <div>
+                    <div class="nombre-com">Panadería Pepe</div>
+                    <div class="fecha">hace 2h</div>
+                  </div>
+                </div>
+                <div class="post-text">Hoy a las 7 de la mañana saco las palmeras recién hechas</div>
+                <div class="post-img"></div>
+                <div class="post-foot">
+                  <span class="like">♥</span>
+                  <span class="like-count">12</span>
+                </div>
+              </div>
+              <div class="post-card">
+                <div class="post-head">
+                  <div class="avatar">🍷</div>
+                  <div>
+                    <div class="nombre-com">Bar Munoz</div>
+                    <div class="fecha">ayer</div>
+                  </div>
+                </div>
+                <div class="post-text">El sábado al cierre de la feria, tenemos rebujito 2x1</div>
+                <div class="post-foot">
+                  <span class="like">♥</span>
+                  <span class="like-count">7</span>
+                </div>
+              </div>
+            </div>
+            <div class="fab">+</div>
+            <div class="bottom-nav">
+              <div class="nav-item"><span class="ico">📍</span>Mapa</div>
+              <div class="nav-item"><span class="ico">🏪</span>Comercios</div>
+              <div class="nav-item active"><span class="ico">📰</span>Muro</div>
+              <div class="nav-item"><span class="ico">👤</span>Perfil</div>
+            </div>
+          </div>
+        </div>
+        <div class="phone-label">3 · Muro / Feed</div>
+        <div class="phone-status">Header oliva · saludo personalizado · cards con acento tierra</div>
+      </div>
+
+      <!-- ────── MAPA ────── -->
+      <div class="phone-wrapper">
+        <div class="phone">
+          <div class="screen s-map">
+            <div class="notch"></div>
+            <div class="map-header">
+              <h2>Mapa</h2>
+              <p>Comercios cerca de ti en Azuaga</p>
+              <div class="pin-icon">📍</div>
+            </div>
+            <div class="map-bg">
+              <div class="marker m1"></div>
+              <div class="marker m2"></div>
+              <div class="marker m3"></div>
+              <div class="marker m4"></div>
+            </div>
+            <div class="sheet">
+              <div class="handle"></div>
+              <h3>Cerca de ti</h3>
+              <div class="cuenta">4 comercios en Azuaga</div>
+              <div class="cercano">
+                <div class="ava">🥖</div>
+                <div class="info">
+                  <div class="name">Panadería Pepe</div>
+                  <div class="tipo">Panadería</div>
+                </div>
+                <div class="dist">120 m</div>
+              </div>
+              <div class="cercano">
+                <div class="ava">🥬</div>
+                <div class="info">
+                  <div class="name">Frutería Lola</div>
+                  <div class="tipo">Frutería</div>
+                </div>
+                <div class="dist">350 m</div>
+              </div>
+              <div class="cercano">
+                <div class="ava">🍷</div>
+                <div class="info">
+                  <div class="name">Bar Munoz</div>
+                  <div class="tipo">Bar</div>
+                </div>
+                <div class="dist">1.2 km</div>
+              </div>
+            </div>
+            <div class="bottom-nav">
+              <div class="nav-item active"><span class="ico">📍</span>Mapa</div>
+              <div class="nav-item"><span class="ico">🏪</span>Comercios</div>
+              <div class="nav-item"><span class="ico">📰</span>Muro</div>
+              <div class="nav-item"><span class="ico">👤</span>Perfil</div>
+            </div>
+          </div>
+        </div>
+        <div class="phone-label">4 · Mapa</div>
+        <div class="phone-status">Header humo · bottom sheet de cercanos ordenados por distancia</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ════════ ESTADO ════════ -->
+  <div class="section">
+    <h2>Estado del rediseño</h2>
+    <p class="subtitle">Lo que ya está aplicado vs. lo pendiente</p>
+    <div class="status-grid">
+      <div class="status-box done">
+        <h3>✓ Hecho</h3>
+        <ul>
+          <li>Paleta cromática completa (8 colores)</li>
+          <li>Drawables con esquinas 16dp (cards, chips, botones)</li>
+          <li>Estilos de Botón, TextInput, Card, FAB en theme</li>
+          <li>Splash screen con fondo olive</li>
+          <li>Pantalla Login con header humo + form flotante</li>
+          <li>Pantalla Registro con toggle Cliente/Comerciante</li>
+          <li>Bottom Navigation con esquinas, elevation y colores nuevos</li>
+          <li>Muro/Feed con header oliva, saludo personalizado, chips</li>
+          <li>Item de publicación con acento lateral tierra + avatar ocre</li>
+          <li>Mapa con header humo + bottom sheet de cercanos</li>
+          <li>Sistema de reportes y moderación (modelos + diálogo)</li>
+          <li>Lazy-load de vídeos para evitar ANR</li>
+        </ul>
+      </div>
+      <div class="status-box pending">
+        <h3>○ Pendiente</h3>
+        <ul>
+          <li>Muro de comercios + buscador con chips de categoría</li>
+          <li>Item de comercio con rating</li>
+          <li>Perfil con header degradado humo + badge rol</li>
+          <li>Detalle de comercio con feed integrado</li>
+          <li>Subida de comercio con inputs tierra al focus</li>
+          <li>Subida de publicación rediseñada</li>
+          <li>Selector visual de ubicación</li>
+          <li>Panel de administración (Fases 2-4)</li>
+          <li>Bandeja de reportes</li>
+          <li>Gestión de comercios/usuarios desde admin</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    Documento generado automáticamente · CampiñaConnect 2.0 Design System · Juan Carlos Morillo Muñoz · 2026
+  </div>
+
+</div>
+</body>
+</html>
