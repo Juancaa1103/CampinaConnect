@@ -420,6 +420,157 @@ body {
 .s-map .bottom-nav .nav-item.active { color: var(--olive); font-weight: 600; }
 .s-map .bottom-nav .ico { font-size: 16px; display: block; margin-bottom: 2px; }
 
+/* SCREEN: COMERCIOS */
+.s-com .header-olive {
+  background: var(--olive); height: 180px;
+  border-radius: 0 0 32px 32px;
+  padding: 50px 20px 0; color: var(--cream);
+  position: relative;
+}
+.s-com .header-olive h2 { font-family: Georgia, serif; font-size: 22px; font-weight: 700; }
+.s-com .header-olive p { font-size: 12px; opacity: 0.7; margin-top: 2px; }
+.s-com .buscador {
+  position: absolute; bottom: -22px; left: 16px; right: 16px;
+  background: var(--white); border-radius: 16px;
+  padding: 12px 14px; display: flex; align-items: center; gap: 10px;
+  box-shadow: 0 4px 12px rgba(35,28,16,0.12); font-size: 13px;
+}
+.s-com .buscador .ico { color: var(--earth); font-size: 16px; }
+.s-com .buscador .placeholder { color: var(--text-secondary); }
+.s-com .chips-cat {
+  margin-top: 40px; padding: 0 14px; display: flex; gap: 6px;
+  overflow-x: auto; scrollbar-width: none;
+}
+.s-com .chips-cat .ch {
+  background: var(--white); border: 1px solid var(--stone);
+  border-radius: 22px; padding: 7px 14px; font-size: 11px;
+  font-weight: 500; color: var(--smoke); white-space: nowrap;
+}
+.s-com .chips-cat .ch.active { background: var(--ocre); color: var(--cream); border-color: var(--ocre); }
+.s-com .lista { padding: 14px; }
+.s-com .com-card {
+  background: var(--white); border-radius: 16px;
+  padding: 12px; margin-bottom: 8px; display: flex; align-items: center; gap: 12px;
+  box-shadow: 0 2px 6px rgba(35,28,16,0.06);
+  position: relative;
+}
+.s-com .com-card .ava {
+  width: 50px; height: 50px; border-radius: 50%;
+  background: var(--stone);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px;
+}
+.s-com .com-card .info { flex: 1; min-width: 0; }
+.s-com .com-card .name { font-weight: 700; font-size: 13px; }
+.s-com .com-card .tipo { font-size: 11px; color: var(--text-secondary); margin-top: 1px; }
+.s-com .com-card .dir { font-size: 10px; color: var(--text-secondary); margin-top: 4px; display: flex; align-items: center; gap: 3px; }
+.s-com .com-card .dir .pin { color: var(--earth); }
+.s-com .com-card .rating {
+  position: absolute; top: 12px; right: 12px;
+  background: var(--cream); border: 1px solid var(--stone);
+  border-radius: 14px; padding: 4px 8px; display: flex; align-items: center; gap: 3px;
+  font-size: 10px; font-weight: 700;
+}
+.s-com .com-card .rating .star { color: var(--ocre); font-size: 11px; }
+.s-com .bottom-nav {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  background: var(--white); border-radius: 24px 24px 0 0;
+  padding: 10px 0; display: flex; justify-content: space-around;
+}
+.s-com .bottom-nav .nav-item {
+  text-align: center; font-size: 9px; color: var(--text-secondary); flex: 1;
+}
+.s-com .bottom-nav .nav-item.active { color: var(--olive); font-weight: 600; }
+.s-com .bottom-nav .ico { font-size: 16px; display: block; margin-bottom: 2px; }
+.s-com .fab {
+  position: absolute; bottom: 86px; right: 18px;
+  width: 50px; height: 50px; border-radius: 18px;
+  background: var(--earth); color: var(--cream);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24px; box-shadow: 0 4px 14px rgba(122,79,45,0.4);
+}
+
+/* SCREEN: PERFIL */
+.s-perf .header-grad {
+  height: 220px;
+  background: linear-gradient(135deg, var(--smoke) 0%, var(--earth) 100%);
+  border-radius: 0 0 32px 32px;
+  padding: 50px 20px 0;
+  position: relative;
+}
+.s-perf .header-grad .titulo {
+  color: var(--cream); font-family: Georgia, serif;
+  font-size: 18px; font-weight: 700;
+}
+.s-perf .avatar-big {
+  position: absolute; top: 130px; left: 50%; transform: translateX(-50%);
+  width: 110px; height: 110px; border-radius: 50%;
+  background: var(--cream); padding: 5px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+  z-index: 2;
+}
+.s-perf .avatar-big .inner {
+  width: 100%; height: 100%; border-radius: 50%;
+  background: var(--ocre); color: var(--cream);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 38px;
+}
+.s-perf .datos-user {
+  margin-top: 50px; text-align: center;
+}
+.s-perf .datos-user .nombre {
+  font-family: Georgia, serif; font-size: 22px;
+  font-weight: 700; color: var(--smoke);
+}
+.s-perf .datos-user .email {
+  font-size: 11px; color: var(--text-secondary); margin-top: 2px;
+}
+.s-perf .badge-rol {
+  display: inline-flex; align-items: center; gap: 5px;
+  margin-top: 10px; padding: 5px 12px;
+  background: var(--ocre); border-radius: 18px;
+  color: var(--cream); font-size: 11px; font-weight: 700;
+}
+.s-perf .opciones { padding: 22px 16px 80px; }
+.s-perf .opt-card {
+  background: var(--white); border-radius: 16px;
+  padding: 13px; margin-bottom: 8px;
+  display: flex; align-items: center; gap: 11px;
+  box-shadow: 0 2px 6px rgba(35,28,16,0.05);
+}
+.s-perf .opt-card .ico-box {
+  width: 38px; height: 38px; border-radius: 50%;
+  background: var(--stone); color: var(--earth);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+}
+.s-perf .opt-card .text { flex: 1; }
+.s-perf .opt-card .t1 { font-weight: 700; font-size: 12px; }
+.s-perf .opt-card .t2 { font-size: 10px; color: var(--text-secondary); margin-top: 1px; }
+.s-perf .opt-card .chev { color: var(--text-secondary); font-size: 16px; }
+.s-perf .btn-cerrar {
+  margin-top: 18px; padding: 12px;
+  background: var(--cream); border: 1.5px solid var(--error);
+  border-radius: 14px; color: var(--error);
+  font-weight: 700; font-size: 12px;
+  text-align: center;
+}
+.s-perf .version {
+  text-align: center; font-style: italic;
+  color: var(--text-secondary); margin-top: 12px; font-size: 10px;
+  font-family: Georgia, serif;
+}
+.s-perf .bottom-nav {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  background: var(--white); border-radius: 24px 24px 0 0;
+  padding: 10px 0; display: flex; justify-content: space-around;
+}
+.s-perf .bottom-nav .nav-item {
+  text-align: center; font-size: 9px; color: var(--text-secondary); flex: 1;
+}
+.s-perf .bottom-nav .nav-item.active { color: var(--olive); font-weight: 600; }
+.s-perf .bottom-nav .ico { font-size: 16px; display: block; margin-bottom: 2px; }
+
 /* ════════ ESTADO / PENDIENTE ════════ */
 .status-grid {
   display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
@@ -470,8 +621,8 @@ body {
     <div class="meta">
       <span><strong>6</strong>colores brand</span>
       <span><strong>16dp</strong>border-radius global</span>
-      <span><strong>4</strong>pantallas rediseñadas</span>
-      <span><strong>7</strong>pendientes</span>
+      <span><strong>6</strong>pantallas rediseñadas</span>
+      <span><strong>5</strong>pendientes</span>
     </div>
   </div>
 
@@ -611,7 +762,7 @@ body {
   <!-- ════════ PANTALLAS REDISEÑADAS ════════ -->
   <div class="section">
     <h2>Pantallas rediseñadas</h2>
-    <p class="subtitle">Estado actual: 4 pantallas completas con el nuevo sistema visual</p>
+    <p class="subtitle">Estado actual: 6 pantallas completas con el nuevo sistema visual</p>
 
     <div class="phones">
 
@@ -786,6 +937,133 @@ body {
         <div class="phone-status">Header humo · bottom sheet de cercanos ordenados por distancia</div>
       </div>
 
+      <!-- ────── COMERCIOS ────── -->
+      <div class="phone-wrapper">
+        <div class="phone">
+          <div class="screen s-com">
+            <div class="notch"></div>
+            <div class="header-olive">
+              <h2>Comercios</h2>
+              <p>Descubre lo que ofrece la Campiña</p>
+              <div class="buscador">
+                <span class="ico">🔎</span>
+                <span class="placeholder">Buscar por nombre o tipo</span>
+              </div>
+            </div>
+            <div class="chips-cat">
+              <div class="ch active">Todos</div>
+              <div class="ch">Alimentos</div>
+              <div class="ch">Artesanía</div>
+              <div class="ch">Servicios</div>
+              <div class="ch">Bares</div>
+            </div>
+            <div class="lista">
+              <div class="com-card">
+                <div class="ava">🥖</div>
+                <div class="info">
+                  <div class="name">Panadería Pepe</div>
+                  <div class="tipo">Panadería</div>
+                  <div class="dir"><span class="pin">📍</span>C/ Real, 12</div>
+                </div>
+                <div class="rating"><span class="star">★</span>4.8</div>
+              </div>
+              <div class="com-card">
+                <div class="ava">🍷</div>
+                <div class="info">
+                  <div class="name">Bar Munoz</div>
+                  <div class="tipo">Bar y tapería</div>
+                  <div class="dir"><span class="pin">📍</span>Plaza España, 4</div>
+                </div>
+                <div class="rating"><span class="star">★</span>4.5</div>
+              </div>
+              <div class="com-card">
+                <div class="ava">🥬</div>
+                <div class="info">
+                  <div class="name">Frutería Lola</div>
+                  <div class="tipo">Frutería</div>
+                  <div class="dir"><span class="pin">📍</span>C/ Mayor, 22</div>
+                </div>
+                <div class="rating"><span class="star">★</span>4.7</div>
+              </div>
+              <div class="com-card">
+                <div class="ava">🌾</div>
+                <div class="info">
+                  <div class="name">Artesanía Sol</div>
+                  <div class="tipo">Artesanía</div>
+                  <div class="dir"><span class="pin">📍</span>C/ Olivar, 7</div>
+                </div>
+                <div class="rating"><span class="star">★</span>4.9</div>
+              </div>
+            </div>
+            <div class="fab">+</div>
+            <div class="bottom-nav">
+              <div class="nav-item"><span class="ico">📍</span>Mapa</div>
+              <div class="nav-item active"><span class="ico">🏪</span>Comercios</div>
+              <div class="nav-item"><span class="ico">📰</span>Muro</div>
+              <div class="nav-item"><span class="ico">👤</span>Perfil</div>
+            </div>
+          </div>
+        </div>
+        <div class="phone-label">5 · Comercios</div>
+        <div class="phone-status">Header oliva · buscador flotante · chips ocre · cards con rating</div>
+      </div>
+
+      <!-- ────── PERFIL ────── -->
+      <div class="phone-wrapper">
+        <div class="phone">
+          <div class="screen s-perf">
+            <div class="notch"></div>
+            <div class="header-grad">
+              <div class="titulo">Mi perfil</div>
+            </div>
+            <div class="avatar-big">
+              <div class="inner">👤</div>
+            </div>
+            <div class="datos-user">
+              <div class="nombre">María García</div>
+              <div class="email">maria@gmail.com</div>
+              <div class="badge-rol">🏪 Comerciante</div>
+            </div>
+            <div class="opciones">
+              <div class="opt-card">
+                <div class="ico-box">👤</div>
+                <div class="text">
+                  <div class="t1">Mi cuenta</div>
+                  <div class="t2">Datos personales y privacidad</div>
+                </div>
+                <div class="chev">›</div>
+              </div>
+              <div class="opt-card">
+                <div class="ico-box">🏪</div>
+                <div class="text">
+                  <div class="t1">Mis comercios</div>
+                  <div class="t2">Gestiona tus negocios</div>
+                </div>
+                <div class="chev">›</div>
+              </div>
+              <div class="opt-card">
+                <div class="ico-box">?</div>
+                <div class="text">
+                  <div class="t1">Ayuda y soporte</div>
+                  <div class="t2">Contacta con nosotros</div>
+                </div>
+                <div class="chev">›</div>
+              </div>
+              <div class="btn-cerrar">↩ Cerrar sesión</div>
+              <div class="version">CampiñaConnect · v1.0</div>
+            </div>
+            <div class="bottom-nav">
+              <div class="nav-item"><span class="ico">📍</span>Mapa</div>
+              <div class="nav-item"><span class="ico">🏪</span>Comercios</div>
+              <div class="nav-item"><span class="ico">📰</span>Muro</div>
+              <div class="nav-item active"><span class="ico">👤</span>Perfil</div>
+            </div>
+          </div>
+        </div>
+        <div class="phone-label">6 · Perfil</div>
+        <div class="phone-status">Header degradado humo→tierra · avatar grande · badge ocre · tarjetas opciones</div>
+      </div>
+
     </div>
   </div>
 
@@ -807,6 +1085,10 @@ body {
           <li>Muro/Feed con header oliva, saludo personalizado, chips</li>
           <li>Item de publicación con acento lateral tierra + avatar ocre</li>
           <li>Mapa con header humo + bottom sheet de cercanos</li>
+          <li>Muro de comercios + buscador + chips de categoría</li>
+          <li>Item de comercio con rating (★ 4.5)</li>
+          <li>Perfil con header degradado humo→tierra + badge ocre</li>
+          <li>Avatar grande flotante y tarjetas de opciones</li>
           <li>Sistema de reportes y moderación (modelos + diálogo)</li>
           <li>Lazy-load de vídeos para evitar ANR</li>
         </ul>
@@ -814,9 +1096,6 @@ body {
       <div class="status-box pending">
         <h3>○ Pendiente</h3>
         <ul>
-          <li>Muro de comercios + buscador con chips de categoría</li>
-          <li>Item de comercio con rating</li>
-          <li>Perfil con header degradado humo + badge rol</li>
           <li>Detalle de comercio con feed integrado</li>
           <li>Subida de comercio con inputs tierra al focus</li>
           <li>Subida de publicación rediseñada</li>
