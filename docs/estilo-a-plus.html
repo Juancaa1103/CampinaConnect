@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CampiñaConnect · Estilo A+ Editorial cálido</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,600;1,700&family=DM+Sans:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Caveat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+
+:root{
+  --earth:#7A4F2D;
+  --earth-d:#5C3A1F;
+  --olive:#4A5C2A;
+  --olive-d:#2F3D1A;
+  --olive-l:#6B8A3E;
+  --ocre:#C8901F;
+  --ocre-l:#E0A93A;
+  --stone:#E6D9C2;
+  --cream:#EFE4D0;
+  --cream-l:#F7EFDE;
+  --smoke:#231C10;
+  --text:#3A2F22;
+  --text-sec:#7A6B5C;
+  --error:#C44A3B;
+}
+
+body{
+  font-family:'DM Sans',sans-serif;
+  background:
+    radial-gradient(at 20% 10%, rgba(200,144,31,0.06) 0%, transparent 50%),
+    radial-gradient(at 80% 70%, rgba(74,92,42,0.06) 0%, transparent 50%),
+    #f5efe2;
+  background-attachment: fixed;
+  color:var(--text);
+  line-height:1.5;
+  padding:30px 16px 80px;
+}
+.container{ max-width:1500px; margin:0 auto; }
+
+/* ─────── HERO ─────── */
+.hero{
+  position:relative; overflow:hidden;
+  background:linear-gradient(135deg,var(--olive) 0%, var(--olive-d) 100%);
+  color:var(--cream);
+  padding:60px 40px 56px; border-radius:28px;
+  margin-bottom:36px; text-align:center;
+}
+.hero::before{
+  content:""; position:absolute; inset:0;
+  background:
+    radial-gradient(circle at 12% 20%, rgba(200,144,31,0.18) 0%, transparent 40%),
+    radial-gradient(circle at 88% 80%, rgba(200,144,31,0.12) 0%, transparent 35%);
+  pointer-events:none;
+}
+.hero .eyebrow{
+  font-family:'Caveat',cursive; font-size:28px; color:var(--ocre-l);
+  letter-spacing:1px; margin-bottom:4px; position:relative;
+}
+.hero h1{
+  font-family:'Playfair Display',serif; font-weight:700;
+  font-size:48px; line-height:1.1; position:relative;
+}
+.hero h1 em{ font-style:italic; color:var(--ocre-l); font-weight:400; }
+.hero p{ font-size:17px; opacity:0.92; margin-top:14px; max-width:640px; margin-inline:auto; }
+.hero .stamp{
+  display:inline-block; margin-top:22px;
+  border:1.5px dashed rgba(239,228,208,0.5);
+  padding:8px 22px; border-radius:999px;
+  font-family:'Cormorant Garamond',serif; font-style:italic;
+  font-size:15px; letter-spacing:0.5px;
+}
+
+/* ─────── Section header ─────── */
+.section-title{
+  display:flex; align-items:center; gap:18px;
+  margin:40px 0 24px; color:var(--smoke);
+}
+.section-title h2{
+  font-family:'Playfair Display',serif; font-weight:600;
+  font-size:30px;
+}
+.section-title h2 em{ font-style:italic; color:var(--earth); }
+.section-title .rule{ flex:1; height:1px; background:linear-gradient(to right, var(--earth) 0%, transparent 100%); }
+.section-title .ornament{ color:var(--ocre); font-size:18px; letter-spacing:6px; }
+
+/* ─────── Phones grid ─────── */
+.phones{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(310px,1fr));
+  gap:28px;
+}
+.phone-wrap{ display:flex; flex-direction:column; align-items:center; }
+.phone-label{
+  font-family:'Caveat',cursive; color:var(--earth); font-size:22px;
+  margin-bottom:10px; transform:rotate(-2deg);
+}
+.phone{
+  width:340px; height:720px;
+  background:var(--cream);
+  border-radius:42px;
+  box-shadow:
+    0 30px 60px rgba(35,28,16,0.18),
+    0 6px 18px rgba(35,28,16,0.08),
+    inset 0 0 0 9px var(--smoke),
+    inset 0 0 0 11px var(--earth-d);
+  position:relative; overflow:hidden;
+}
+.phone .notch{
+  position:absolute; top:11px; left:50%; transform:translateX(-50%);
+  width:100px; height:24px; background:var(--smoke);
+  border-radius:0 0 14px 14px; z-index:60;
+}
+.screen{
+  position:absolute; inset:11px; border-radius:32px; overflow:hidden;
+  background:var(--cream);
+  display:flex; flex-direction:column;
+}
+
+/* status bar */
+.status{
+  display:flex; justify-content:space-between; align-items:center;
+  padding:8px 22px 4px; font-size:12px; font-weight:600;
+  color:var(--smoke); padding-top:14px;
+}
+
+/* ─── Header oliva (común) ─── */
+.h-olive{
+  background:linear-gradient(135deg,var(--olive) 0%, var(--olive-d) 100%);
+  color:var(--cream);
+  padding:18px 22px 22px; position:relative; overflow:hidden;
+  border-bottom-left-radius:28px; border-bottom-right-radius:28px;
+}
+.h-olive::after{
+  content:""; position:absolute; right:-20px; bottom:-30px;
+  width:120px; height:120px; opacity:0.13;
+  background:
+    radial-gradient(circle at center, var(--ocre-l) 0%, transparent 60%);
+}
+.h-olive .small{
+  font-family:'Caveat',cursive; font-size:18px; color:var(--ocre-l);
+  letter-spacing:0.5px; margin-bottom:-2px;
+}
+.h-olive .title{
+  font-family:'Playfair Display',serif; font-weight:600;
+  font-size:24px; line-height:1.1;
+}
+.h-olive .title em{ font-style:italic; color:var(--ocre-l); font-weight:500; }
+.h-olive .sub{ font-size:12.5px; opacity:0.85; margin-top:4px; font-family:'Cormorant Garamond',serif; font-style:italic; font-size:14px; }
+
+/* underline ondulada SVG decorativa */
+.wave-under{ display:block; margin-top:6px; opacity:0.7; }
+
+/* ─── Bottom nav ─── */
+.bnav{
+  position:absolute; bottom:0; left:0; right:0;
+  background:#fff; border-top-left-radius:24px; border-top-right-radius:24px;
+  padding:10px 18px 14px;
+  display:flex; justify-content:space-around;
+  box-shadow:0 -8px 20px rgba(35,28,16,0.06);
+}
+.bnav .item{ display:flex; flex-direction:column; align-items:center; gap:2px; font-size:10px; color:var(--text-sec); font-weight:500; }
+.bnav .item.active{ color:var(--olive); }
+.bnav .item.active .dot{ width:6px; height:6px; background:var(--ocre); border-radius:999px; margin-top:2px; }
+.bnav svg{ width:22px; height:22px; }
+
+/* ───────── LOGIN ───────── */
+.login-deco{
+  position:absolute; top:-20px; right:-30px; width:200px; height:200px;
+  opacity:0.18;
+}
+.login-screen{ padding:0; }
+.login-hero{
+  background:linear-gradient(135deg,var(--olive) 0%, var(--olive-d) 65%, var(--earth-d) 100%);
+  color:var(--cream); padding:70px 28px 90px;
+  position:relative; overflow:hidden;
+  border-bottom-left-radius:60% 30px; border-bottom-right-radius:60% 30px;
+}
+.login-hero .brand-wrap{ position:relative; z-index:2; text-align:center; }
+.login-hero .ka{
+  font-family:'Caveat',cursive; font-size:22px; color:var(--ocre-l);
+  letter-spacing:1px;
+}
+.login-hero .brand{
+  font-family:'Playfair Display',serif; font-weight:700;
+  font-size:34px; line-height:1.05; margin-top:2px;
+}
+.login-hero .brand em{ font-style:italic; color:var(--ocre-l); font-weight:500; }
+.login-hero .tag{
+  font-family:'Cormorant Garamond',serif; font-style:italic;
+  font-size:15px; opacity:0.92; margin-top:8px;
+}
+.login-form{ padding:30px 26px 20px; position:relative; }
+.login-form .greet{
+  font-family:'Playfair Display',serif; font-size:20px; font-weight:600; color:var(--smoke);
+}
+.login-form .greet em{ font-style:italic; color:var(--earth); }
+.login-form .helper{ font-size:13px; color:var(--text-sec); margin-top:2px; margin-bottom:18px; font-family:'Cormorant Garamond',serif; font-style:italic; font-size:15px; }
+.field{ margin-bottom:14px; position:relative; }
+.field label{ display:block; font-size:11px; font-weight:600; color:var(--earth); text-transform:uppercase; letter-spacing:1.2px; margin-bottom:6px; }
+.field .input{
+  background:#fff; border:1.5px solid rgba(122,79,45,0.18);
+  border-radius:14px; padding:13px 14px; font-size:14px; color:var(--text);
+}
+.field.focused .input{ border-color:var(--earth); box-shadow:0 0 0 4px rgba(122,79,45,0.08); }
+.btn-primary{
+  width:100%; padding:15px;
+  background:linear-gradient(135deg, var(--earth) 0%, var(--earth-d) 100%);
+  color:var(--cream); border:none; border-radius:14px;
+  font-family:'DM Sans',sans-serif; font-weight:600; font-size:15px;
+  letter-spacing:0.6px; margin-top:6px;
+  box-shadow:0 8px 18px rgba(122,79,45,0.28);
+}
+.btn-primary em{ font-family:'Playfair Display',serif; font-style:italic; font-weight:500; color:var(--ocre-l); }
+.divider-or{
+  display:flex; align-items:center; gap:10px; margin:18px 0 14px;
+  color:var(--text-sec); font-family:'Cormorant Garamond',serif; font-style:italic; font-size:13px;
+}
+.divider-or .line{ flex:1; height:1px; background:rgba(122,79,45,0.18); }
+.link-foot{ text-align:center; font-size:13px; color:var(--text-sec); }
+.link-foot a{ color:var(--earth); font-weight:600; text-decoration:underline; text-underline-offset:3px; }
+.signature{
+  position:absolute; bottom:12px; left:0; right:0; text-align:center;
+  font-family:'Caveat',cursive; font-size:14px; color:var(--text-sec); opacity:0.7;
+}
+
+/* ───────── MURO ───────── */
+.muro-content{ flex:1; overflow:hidden; padding-bottom:90px; }
+.chips{
+  display:flex; gap:8px; padding:14px 18px 8px; overflow:hidden;
+}
+.chip{
+  background:#fff; border:1px solid rgba(122,79,45,0.15);
+  padding:7px 14px; border-radius:999px; font-size:12px; font-weight:500;
+  color:var(--text); white-space:nowrap;
+  display:flex; align-items:center; gap:5px;
+}
+.chip.active{
+  background:linear-gradient(135deg,var(--ocre) 0%, var(--earth) 100%);
+  color:#fff; border-color:transparent; box-shadow:0 4px 10px rgba(200,144,31,0.3);
+}
+.chip.active::before{ content:"●"; font-size:8px; color:var(--cream); }
+
+.post{
+  margin:10px 16px 14px; background:#fff;
+  border-radius:18px; padding:14px;
+  box-shadow:0 4px 14px rgba(35,28,16,0.06);
+  position:relative; overflow:hidden;
+}
+.post::before{
+  content:""; position:absolute; left:0; top:14px; bottom:14px; width:3px;
+  background:linear-gradient(to bottom, var(--ocre) 0%, var(--earth) 100%);
+  border-radius:0 3px 3px 0;
+}
+.post-head{ display:flex; align-items:center; gap:10px; margin-bottom:10px; padding-left:8px; }
+.avatar{
+  width:38px; height:38px; border-radius:999px;
+  background:linear-gradient(135deg, var(--stone) 0%, var(--ocre) 100%);
+  display:flex; align-items:center; justify-content:center;
+  color:#fff; font-family:'Playfair Display',serif; font-weight:600; font-size:15px;
+  border:2px solid #fff; box-shadow:0 2px 6px rgba(122,79,45,0.2);
+}
+.post-meta .name{ font-family:'Playfair Display',serif; font-size:14px; font-weight:600; color:var(--smoke); }
+.post-meta .name em{ font-style:italic; color:var(--earth); font-weight:500; font-size:12px; }
+.post-meta .time{ font-size:11px; color:var(--text-sec); font-family:'Cormorant Garamond',serif; font-style:italic; font-size:12.5px; }
+.verified{
+  display:inline-block; margin-left:4px; background:var(--olive); color:#fff;
+  font-size:8px; padding:2px 5px; border-radius:4px; font-weight:600; vertical-align:middle;
+}
+.post-text{ font-size:13px; line-height:1.45; color:var(--text); padding-left:8px; }
+.post-img{
+  margin-top:10px; height:120px; border-radius:12px;
+  background:linear-gradient(135deg, #b8956a 0%, #8b6f49 100%);
+  position:relative; overflow:hidden;
+}
+.post-img::after{
+  content:""; position:absolute; inset:0;
+  background:radial-gradient(circle at 30% 40%, rgba(255,255,255,0.15) 0%, transparent 40%);
+}
+.post-tag{
+  position:absolute; top:8px; left:8px;
+  background:rgba(255,255,255,0.92); color:var(--earth);
+  font-family:'Cormorant Garamond',serif; font-style:italic;
+  font-size:11px; padding:3px 9px; border-radius:999px; font-weight:600;
+}
+.post-actions{
+  display:flex; gap:18px; margin-top:10px; padding-left:8px;
+  font-size:12px; color:var(--text-sec);
+}
+.post-actions .a{ display:flex; align-items:center; gap:4px; }
+.post-actions .a.liked{ color:var(--error); font-weight:600; }
+
+.fab{
+  position:absolute; right:18px; bottom:84px;
+  width:54px; height:54px; border-radius:18px;
+  background:linear-gradient(135deg, var(--earth) 0%, var(--earth-d) 100%);
+  color:#fff; display:flex; align-items:center; justify-content:center;
+  box-shadow:0 10px 22px rgba(122,79,45,0.4);
+  transform:rotate(-3deg);
+}
+.fab svg{ width:24px; height:24px; }
+
+/* ───────── COMERCIOS ───────── */
+.search-bar{
+  margin:14px 18px 6px; background:#fff;
+  border:1px solid rgba(122,79,45,0.15);
+  border-radius:14px; padding:11px 14px;
+  display:flex; align-items:center; gap:10px;
+  box-shadow:0 4px 10px rgba(35,28,16,0.04);
+}
+.search-bar svg{ width:18px; height:18px; color:var(--earth); }
+.search-bar .ph{ color:var(--text-sec); font-family:'Cormorant Garamond',serif; font-style:italic; font-size:14px; }
+
+.com-card{
+  margin:8px 16px 12px; background:#fff;
+  border-radius:18px; padding:14px;
+  box-shadow:0 4px 14px rgba(35,28,16,0.06);
+  display:flex; gap:12px; position:relative; overflow:hidden;
+}
+.com-card .ribbon{
+  position:absolute; top:10px; right:-22px; transform:rotate(40deg);
+  background:var(--ocre); color:#fff; font-size:8px; padding:2px 22px;
+  font-weight:700; letter-spacing:1px;
+}
+.com-card .badge-new{
+  background:var(--olive); color:#fff;
+}
+.com-avatar{
+  width:60px; height:60px; border-radius:14px;
+  background:linear-gradient(135deg, var(--stone) 0%, var(--ocre) 100%);
+  display:flex; align-items:center; justify-content:center;
+  color:#fff; font-family:'Playfair Display',serif; font-weight:700; font-size:22px;
+  flex-shrink:0;
+}
+.com-info{ flex:1; min-width:0; }
+.com-name{ font-family:'Playfair Display',serif; font-size:15px; font-weight:600; color:var(--smoke); }
+.com-name em{ font-style:italic; color:var(--earth); font-weight:400; }
+.com-type{ font-family:'Cormorant Garamond',serif; font-style:italic; font-size:13px; color:var(--text-sec); margin-top:1px; }
+.com-addr{ font-size:11.5px; color:var(--text-sec); margin-top:5px; display:flex; align-items:center; gap:4px; }
+.com-addr svg{ width:12px; height:12px; color:var(--earth); }
+.com-bottom{
+  display:flex; align-items:center; gap:6px; margin-top:8px;
+}
+.rating{
+  background:linear-gradient(135deg, var(--ocre) 0%, var(--earth) 100%);
+  color:#fff; font-size:11px; padding:3px 8px; border-radius:8px;
+  display:flex; align-items:center; gap:3px; font-weight:600;
+}
+.distance{
+  font-family:'Caveat',cursive; font-size:14px; color:var(--olive);
+  font-weight:600;
+}
+.open-dot{
+  width:7px; height:7px; background:var(--olive-l); border-radius:999px;
+  box-shadow:0 0 0 3px rgba(107,138,62,0.2);
+}
+.open-text{ font-size:10.5px; color:var(--olive); font-weight:600; }
+
+/* ───────── PERFIL ───────── */
+.perfil-hero{
+  background:linear-gradient(135deg, var(--smoke) 0%, var(--earth) 100%);
+  height:200px; position:relative; overflow:hidden;
+  border-bottom-left-radius:32px; border-bottom-right-radius:32px;
+}
+.perfil-hero::before{
+  content:""; position:absolute; inset:0;
+  background:
+    radial-gradient(circle at 80% 30%, rgba(200,144,31,0.2) 0%, transparent 50%),
+    radial-gradient(circle at 15% 80%, rgba(74,92,42,0.15) 0%, transparent 50%);
+}
+.perfil-hero .deco-leaves{
+  position:absolute; top:10px; right:14px; opacity:0.25; transform:rotate(20deg);
+}
+.perfil-avatar{
+  position:absolute; top:80px; left:50%; transform:translateX(-50%);
+  width:120px; height:120px; border-radius:999px;
+  background:linear-gradient(135deg, var(--ocre) 0%, var(--earth) 100%);
+  border:5px solid var(--cream);
+  display:flex; align-items:center; justify-content:center;
+  color:#fff; font-family:'Playfair Display',serif; font-weight:700; font-size:44px; font-style:italic;
+  box-shadow:0 12px 30px rgba(35,28,16,0.25);
+}
+.perfil-name{
+  text-align:center; margin-top:74px;
+  font-family:'Playfair Display',serif; font-size:24px; font-weight:600; color:var(--smoke);
+}
+.perfil-name em{ font-style:italic; color:var(--earth); }
+.perfil-email{ text-align:center; font-size:12.5px; color:var(--text-sec); margin-top:2px; }
+.perfil-badge{
+  margin:10px auto 0; width:fit-content;
+  background:linear-gradient(135deg, var(--ocre) 0%, var(--earth) 100%);
+  color:#fff; font-family:'Playfair Display',serif; font-style:italic;
+  font-size:12px; padding:5px 14px; border-radius:999px;
+  display:flex; align-items:center; gap:6px;
+  box-shadow:0 4px 10px rgba(200,144,31,0.3);
+}
+.perfil-quote{
+  margin:16px 26px 0; text-align:center;
+  font-family:'Cormorant Garamond',serif; font-style:italic;
+  font-size:14px; color:var(--text-sec); line-height:1.4;
+  position:relative;
+}
+.perfil-quote::before, .perfil-quote::after{
+  content:"❛"; color:var(--ocre); font-size:22px; font-family:serif;
+  vertical-align:-8px; margin:0 3px;
+}
+.perfil-quote::after{ content:"❜"; }
+.perfil-opts{ padding:18px 18px 0; }
+.opt{
+  display:flex; align-items:center; gap:12px;
+  background:#fff; padding:13px 14px;
+  border-radius:14px; margin-bottom:9px;
+  box-shadow:0 3px 10px rgba(35,28,16,0.05);
+  position:relative;
+}
+.opt::before{
+  content:""; position:absolute; left:0; top:12px; bottom:12px; width:3px;
+  background:var(--ocre); border-radius:0 3px 3px 0;
+}
+.opt-icon{
+  width:36px; height:36px; border-radius:11px;
+  background:linear-gradient(135deg, var(--stone) 0%, rgba(200,144,31,0.3) 100%);
+  display:flex; align-items:center; justify-content:center;
+  color:var(--earth); flex-shrink:0;
+}
+.opt-text{ flex:1; }
+.opt-title{ font-family:'Playfair Display',serif; font-size:14px; font-weight:600; color:var(--smoke); }
+.opt-sub{ font-size:11.5px; color:var(--text-sec); font-family:'Cormorant Garamond',serif; font-style:italic; font-size:12.5px; }
+.opt-arrow{ color:var(--earth); }
+
+/* ───────── DETALLE COMERCIO ───────── */
+.det-hero{
+  height:170px; background:linear-gradient(135deg, var(--olive) 0%, var(--olive-d) 100%);
+  position:relative; overflow:hidden;
+  border-bottom-left-radius:28px; border-bottom-right-radius:28px;
+}
+.det-hero::before{
+  content:""; position:absolute; inset:0;
+  background:radial-gradient(circle at 70% 40%, rgba(200,144,31,0.25) 0%, transparent 55%);
+}
+.det-hero .back{ position:absolute; top:48px; left:16px; width:36px; height:36px; border-radius:12px; background:rgba(239,228,208,0.2); display:flex; align-items:center; justify-content:center; color:var(--cream); backdrop-filter:blur(8px); }
+.det-hero .fav{ position:absolute; top:48px; right:16px; width:36px; height:36px; border-radius:12px; background:rgba(239,228,208,0.2); display:flex; align-items:center; justify-content:center; color:var(--cream); backdrop-filter:blur(8px); }
+.det-hero .deco-corner{ position:absolute; bottom:20px; right:10px; opacity:0.3; }
+
+.det-card{
+  margin:-44px 18px 0; background:#fff;
+  border-radius:22px; padding:18px;
+  box-shadow:0 12px 30px rgba(35,28,16,0.12);
+  position:relative;
+}
+.det-card .avatar-big{
+  position:absolute; top:-30px; left:18px;
+  width:64px; height:64px; border-radius:18px;
+  background:linear-gradient(135deg, var(--ocre) 0%, var(--earth) 100%);
+  color:#fff; display:flex; align-items:center; justify-content:center;
+  font-family:'Playfair Display',serif; font-weight:700; font-size:26px;
+  border:4px solid #fff;
+  box-shadow:0 6px 14px rgba(122,79,45,0.3);
+}
+.det-card .crown{
+  position:absolute; top:-50px; left:34px; font-size:14px; color:var(--ocre);
+  transform:rotate(-15deg);
+  font-family:'Caveat',cursive;
+}
+.det-card .nombre{
+  margin-top:42px; font-family:'Playfair Display',serif; font-size:22px; font-weight:600; color:var(--smoke); line-height:1.1;
+}
+.det-card .nombre em{ font-style:italic; color:var(--earth); font-weight:500; }
+.det-card .tipo{
+  font-family:'Cormorant Garamond',serif; font-style:italic;
+  font-size:14px; color:var(--text-sec); margin-top:3px;
+}
+.det-card .stats{ display:flex; gap:10px; margin-top:12px; }
+.det-stat{ flex:1; background:var(--cream-l); border-radius:12px; padding:9px 10px; text-align:center; border:1px solid rgba(122,79,45,0.08); }
+.det-stat .v{ font-family:'Playfair Display',serif; font-weight:600; font-size:17px; color:var(--earth); }
+.det-stat .v em{ font-style:italic; color:var(--ocre); }
+.det-stat .l{ font-size:9.5px; color:var(--text-sec); text-transform:uppercase; letter-spacing:1px; margin-top:1px; }
+
+.det-info{ padding:14px 18px 0; }
+.info-row{
+  display:flex; align-items:start; gap:10px; padding:8px 0;
+  border-bottom:1px dashed rgba(122,79,45,0.15);
+}
+.info-row:last-child{ border-bottom:none; }
+.info-row .ico{
+  width:30px; height:30px; border-radius:10px;
+  background:var(--cream-l); display:flex; align-items:center; justify-content:center;
+  color:var(--earth); flex-shrink:0;
+}
+.info-row .txt{ flex:1; }
+.info-row .lbl{ font-size:10px; color:var(--text-sec); text-transform:uppercase; letter-spacing:1px; }
+.info-row .val{ font-size:13px; color:var(--text); margin-top:1px; }
+
+.det-feed-title{
+  margin:18px 18px 8px;
+  font-family:'Playfair Display',serif; font-size:16px; font-weight:600; color:var(--smoke);
+  display:flex; align-items:center; gap:10px;
+}
+.det-feed-title em{ font-style:italic; color:var(--earth); }
+.det-feed-title .rule{ flex:1; height:1px; background:linear-gradient(to right, var(--ocre) 0%, transparent 100%); }
+
+/* ─── Footer ─── */
+.footer{
+  margin-top:50px; padding:30px; text-align:center;
+  font-family:'Cormorant Garamond',serif; font-style:italic;
+  color:var(--text-sec); font-size:15px;
+}
+.footer .heart{ color:var(--earth); font-size:14px; }
+.footer .sig{
+  font-family:'Caveat',cursive; color:var(--earth); font-size:22px;
+  display:block; margin-top:8px;
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="hero">
+    <div class="eyebrow">desde Azuaga, con cariño</div>
+    <h1>CampiñaConnect <em>·</em> Estilo A+</h1>
+    <p>Editorial cálido. Mismo ADN que el estilo A, pero con más alma — toques manuscritos, sellos artesanos, hojas de olivo y detalles que se notan.</p>
+    <div class="stamp">·  hecho a mano para nuestro pueblo  ·</div>
+  </div>
+
+  <div class="section-title">
+    <div class="ornament">· · ·</div>
+    <h2>Mockups <em>vivos</em></h2>
+    <div class="rule"></div>
+  </div>
+
+  <div class="phones">
+
+    <!-- ────────── LOGIN ────────── -->
+    <div class="phone-wrap">
+      <div class="phone-label">— Bienvenida —</div>
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="screen">
+          <div class="status"><span>9:41</span><span>●●● ▮</span></div>
+          <div class="login-screen">
+            <div class="login-hero">
+              <svg class="login-deco" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" fill="#EFE4D0">
+                <path d="M100 20 Q140 60 120 110 Q110 130 80 130 Q60 110 70 80 Q80 40 100 20Z"/>
+                <path d="M100 20 L100 130" stroke="#EFE4D0" stroke-width="2" fill="none"/>
+                <path d="M40 100 Q80 140 100 130" stroke="#EFE4D0" stroke-width="1.5" fill="none"/>
+              </svg>
+              <div class="brand-wrap">
+                <div class="ka">tu pueblo en el bolsillo</div>
+                <div class="brand">Campiña<em>Connect</em></div>
+                <div class="tag">· comercios, vecinos y eventos de Azuaga ·</div>
+              </div>
+            </div>
+            <div class="login-form">
+              <div class="greet">Buenos días, <em>vecino</em></div>
+              <div class="helper">Identifícate para entrar a la plaza</div>
+              <div class="field focused">
+                <label>Correo</label>
+                <div class="input">juan@azuaga.es</div>
+              </div>
+              <div class="field">
+                <label>Contraseña</label>
+                <div class="input" style="color:var(--text-sec);">• • • • • • • •</div>
+              </div>
+              <button class="btn-primary">Entrar <em>·</em> al pueblo</button>
+              <div class="divider-or">
+                <div class="line"></div>
+                <span>o</span>
+                <div class="line"></div>
+              </div>
+              <div class="link-foot">
+                ¿Aún no eres vecino? <a>Regístrate</a>
+              </div>
+            </div>
+            <div class="signature">— de Azuaga, con cariño —</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ────────── MURO ────────── -->
+    <div class="phone-wrap">
+      <div class="phone-label">— El muro —</div>
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="screen">
+          <div class="status"><span>9:41</span><span>●●● ▮</span></div>
+          <div class="h-olive">
+            <div class="small">buenos días,</div>
+            <div class="title">¡Hola, <em>Juan</em>!</div>
+            <div class="sub">esto es lo nuevo en la plaza hoy</div>
+            <svg class="wave-under" width="80" height="6" viewBox="0 0 80 6">
+              <path d="M0 3 Q 10 0 20 3 T 40 3 T 60 3 T 80 3" stroke="#E0A93A" stroke-width="1.5" fill="none"/>
+            </svg>
+          </div>
+          <div class="muro-content">
+            <div class="chips">
+              <div class="chip active">Todo</div>
+              <div class="chip">Alimentos</div>
+              <div class="chip">Artesanía</div>
+              <div class="chip">Eventos</div>
+            </div>
+
+            <div class="post">
+              <div class="post-head">
+                <div class="avatar">P</div>
+                <div class="post-meta">
+                  <div class="name">Panadería <em>La Espiga</em><span class="verified">VERIF.</span></div>
+                  <div class="time">hace 2 horas · Plaza Vieja</div>
+                </div>
+              </div>
+              <div class="post-text">Pan de pueblo recién hecho, todavía caliente. Os esperamos hasta las 14:00 ✦</div>
+              <div class="post-img">
+                <div class="post-tag">· del horno ·</div>
+              </div>
+              <div class="post-actions">
+                <div class="a liked">♥ 24</div>
+                <div class="a">◐ 5</div>
+                <div class="a">⤴</div>
+              </div>
+            </div>
+
+            <div class="post">
+              <div class="post-head">
+                <div class="avatar" style="background:linear-gradient(135deg,var(--olive-l) 0%, var(--olive) 100%);">A</div>
+                <div class="post-meta">
+                  <div class="name">Artesanía <em>Doña Manuela</em></div>
+                  <div class="time">ayer · Calle Real</div>
+                </div>
+              </div>
+              <div class="post-text">Nuevos cestos de mimbre hechos a mano. Ideales para la compra del mercadillo.</div>
+            </div>
+          </div>
+
+          <div class="fab">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+          </div>
+
+          <div class="bnav">
+            <div class="item active">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 12l9-9 9 9v9a2 2 0 01-2 2h-4v-7h-6v7H5a2 2 0 01-2-2v-9z"/></svg>
+              <span>Muro</span>
+              <div class="dot"></div>
+            </div>
+            <div class="item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="10" r="3"/><path d="M12 2a8 8 0 00-8 8c0 6 8 12 8 12s8-6 8-12a8 8 0 00-8-8z"/></svg>
+              <span>Mapa</span>
+            </div>
+            <div class="item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V8l9-5 9 5v13"/><path d="M9 21V12h6v9"/></svg>
+              <span>Comercios</span>
+            </div>
+            <div class="item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/></svg>
+              <span>Perfil</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ────────── COMERCIOS ────────── -->
+    <div class="phone-wrap">
+      <div class="phone-label">— Comercios del pueblo —</div>
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="screen">
+          <div class="status"><span>9:41</span><span>●●● ▮</span></div>
+          <div class="h-olive">
+            <div class="small">descubre</div>
+            <div class="title">Comercios <em>de Azuaga</em></div>
+            <div class="sub">·  48 vecinos abren sus puertas  ·</div>
+          </div>
+          <div class="muro-content">
+            <div class="search-bar">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+              <span class="ph">Busca panaderías, bares, talleres…</span>
+            </div>
+            <div class="chips">
+              <div class="chip active">Todos</div>
+              <div class="chip">Alimentos</div>
+              <div class="chip">Bares</div>
+              <div class="chip">Servicios</div>
+            </div>
+
+            <div class="com-card">
+              <div class="ribbon">NUEVO</div>
+              <div class="com-avatar">L</div>
+              <div class="com-info">
+                <div class="com-name">La Espiga <em>de Azuaga</em></div>
+                <div class="com-type">panadería · obrador tradicional</div>
+                <div class="com-addr">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a8 8 0 00-8 8c0 6 8 12 8 12s8-6 8-12a8 8 0 00-8-8z"/><circle cx="12" cy="10" r="3"/></svg>
+                  Plaza Vieja, 14
+                </div>
+                <div class="com-bottom">
+                  <div class="rating">★ 4.8</div>
+                  <div class="open-dot"></div>
+                  <div class="open-text">abierto</div>
+                  <div class="distance" style="margin-left:auto;">a 320 m</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="com-card">
+              <div class="com-avatar" style="background:linear-gradient(135deg,var(--olive-l) 0%, var(--olive) 100%);">B</div>
+              <div class="com-info">
+                <div class="com-name">Bar <em>El Casino</em></div>
+                <div class="com-type">tapas · cervecería</div>
+                <div class="com-addr">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a8 8 0 00-8 8c0 6 8 12 8 12s8-6 8-12a8 8 0 00-8-8z"/><circle cx="12" cy="10" r="3"/></svg>
+                  Calle Real, 22
+                </div>
+                <div class="com-bottom">
+                  <div class="rating">★ 4.6</div>
+                  <div class="open-dot"></div>
+                  <div class="open-text">abierto</div>
+                  <div class="distance" style="margin-left:auto;">a 540 m</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="com-card">
+              <div class="com-avatar" style="background:linear-gradient(135deg,var(--ocre-l) 0%, var(--earth) 100%);">M</div>
+              <div class="com-info">
+                <div class="com-name">Artesanía <em>Manuela</em></div>
+                <div class="com-type">mimbre · cerámica</div>
+                <div class="com-addr">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a8 8 0 00-8 8c0 6 8 12 8 12s8-6 8-12a8 8 0 00-8-8z"/><circle cx="12" cy="10" r="3"/></svg>
+                  Calle del Sol, 8
+                </div>
+                <div class="com-bottom">
+                  <div class="rating">★ 5.0</div>
+                  <div class="distance" style="margin-left:auto;">a 1.2 km</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bnav">
+            <div class="item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12l9-9 9 9v9a2 2 0 01-2 2h-4v-7h-6v7H5a2 2 0 01-2-2v-9z"/></svg>
+              <span>Muro</span>
+            </div>
+            <div class="item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="10" r="3"/><path d="M12 2a8 8 0 00-8 8c0 6 8 12 8 12s8-6 8-12a8 8 0 00-8-8z"/></svg>
+              <span>Mapa</span>
+            </div>
+            <div class="item active">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 21V8l9-5 9 5v13H3z"/></svg>
+              <span>Comercios</span>
+              <div class="dot"></div>
+            </div>
+            <div class="item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/></svg>
+              <span>Perfil</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ────────── PERFIL ────────── -->
+    <div class="phone-wrap">
+      <div class="phone-label">— Tu perfil —</div>
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="screen">
+          <div class="status"><span>9:41</span><span>●●● ▮</span></div>
+          <div class="perfil-hero">
+            <svg class="deco-leaves" width="120" height="80" viewBox="0 0 120 80" fill="#EFE4D0">
+              <path d="M10 40 Q40 10 70 30 Q90 50 60 70 Q30 75 10 40Z" opacity="0.6"/>
+              <path d="M60 20 Q90 5 110 25 Q115 40 95 50 Q70 45 60 20Z"/>
+            </svg>
+          </div>
+          <div class="perfil-avatar">J</div>
+          <div class="perfil-name">Juan <em>Carlos</em></div>
+          <div class="perfil-email">juan@azuaga.es</div>
+          <div class="perfil-badge">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L9 9H2l5.5 4.5L5 21l7-5 7 5-2.5-7.5L22 9h-7z"/></svg>
+            Vecino verificado
+          </div>
+          <div class="perfil-quote">
+            cuidamos lo nuestro porque es nuestro
+          </div>
+
+          <div class="perfil-opts">
+            <div class="opt">
+              <div class="opt-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/></svg>
+              </div>
+              <div class="opt-text">
+                <div class="opt-title">Mi cuenta</div>
+                <div class="opt-sub">datos personales y privacidad</div>
+              </div>
+              <div class="opt-arrow">›</div>
+            </div>
+            <div class="opt">
+              <div class="opt-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V8l9-5 9 5v13"/></svg>
+              </div>
+              <div class="opt-text">
+                <div class="opt-title">Mis comercios</div>
+                <div class="opt-sub">gestiona los que has subido</div>
+              </div>
+              <div class="opt-arrow">›</div>
+            </div>
+            <div class="opt">
+              <div class="opt-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9 9h6M9 13h6M9 17h3"/></svg>
+              </div>
+              <div class="opt-text">
+                <div class="opt-title">Ayuda y soporte</div>
+                <div class="opt-sub">escríbenos, somos vecinos</div>
+              </div>
+              <div class="opt-arrow">›</div>
+            </div>
+          </div>
+
+          <div class="bnav">
+            <div class="item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12l9-9 9 9v9a2 2 0 01-2 2h-4v-7h-6v7H5a2 2 0 01-2-2v-9z"/></svg>
+              <span>Muro</span>
+            </div>
+            <div class="item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="10" r="3"/><path d="M12 2a8 8 0 00-8 8c0 6 8 12 8 12s8-6 8-12a8 8 0 00-8-8z"/></svg>
+              <span>Mapa</span>
+            </div>
+            <div class="item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V8l9-5 9 5v13"/></svg>
+              <span>Comercios</span>
+            </div>
+            <div class="item active">
+              <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/></svg>
+              <span>Perfil</span>
+              <div class="dot"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ────────── DETALLE COMERCIO ────────── -->
+    <div class="phone-wrap">
+      <div class="phone-label">— Detalle del comercio —</div>
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="screen">
+          <div class="status"><span>9:41</span><span>●●● ▮</span></div>
+          <div class="det-hero">
+            <div class="back">‹</div>
+            <div class="fav">♥</div>
+            <svg class="deco-corner" width="100" height="60" viewBox="0 0 100 60" fill="#EFE4D0">
+              <path d="M10 40 Q40 10 70 30 Q90 50 60 55 Q30 60 10 40Z" opacity="0.6"/>
+            </svg>
+          </div>
+          <div class="det-card">
+            <div class="crown">— el favorito —</div>
+            <div class="avatar-big">L</div>
+            <div class="nombre">La Espiga <em>de Azuaga</em></div>
+            <div class="tipo">panadería · obrador tradicional desde 1962</div>
+            <div class="stats">
+              <div class="det-stat">
+                <div class="v">4.<em>8</em></div>
+                <div class="l">★ valoración</div>
+              </div>
+              <div class="det-stat">
+                <div class="v">3<em>20</em></div>
+                <div class="l">metros</div>
+              </div>
+              <div class="det-stat">
+                <div class="v"><em>62</em></div>
+                <div class="l">años</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="det-info">
+            <div class="info-row">
+              <div class="ico">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a8 8 0 00-8 8c0 6 8 12 8 12s8-6 8-12a8 8 0 00-8-8z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <div class="txt">
+                <div class="lbl">Dirección</div>
+                <div class="val">Plaza Vieja, 14 · Azuaga</div>
+              </div>
+            </div>
+            <div class="info-row">
+              <div class="ico">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              </div>
+              <div class="txt">
+                <div class="lbl">Horario</div>
+                <div class="val">L–S · 7:00 – 14:00</div>
+              </div>
+            </div>
+            <div class="info-row">
+              <div class="ico">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92V21a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.79 19.79 0 012.12 5.18 2 2 0 014.11 3h4.09a2 2 0 012 1.72 13 13 0 00.7 2.81 2 2 0 01-.45 2.11L8.91 11.09a16 16 0 006 6l1.45-1.45a2 2 0 012.11-.45 13 13 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+              </div>
+              <div class="txt">
+                <div class="lbl">Teléfono</div>
+                <div class="val">924 89 00 00</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="det-feed-title">
+            <em>Lo último</em> del horno
+            <div class="rule"></div>
+          </div>
+
+          <div class="post" style="margin-top:0;">
+            <div class="post-head">
+              <div class="avatar">L</div>
+              <div class="post-meta">
+                <div class="name">La Espiga<span class="verified">VERIF.</span></div>
+                <div class="time">hace 2 horas</div>
+              </div>
+            </div>
+            <div class="post-text">Roscas de anís recién salidas del horno. Quedan pocas ✦</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer">
+    Diseñado con <span class="heart">♥</span> para los vecinos de Azuaga.<br>
+    <span class="sig">— Juan Carlos · 2026 —</span>
+  </div>
+
+</div>
+</body>
+</html>
