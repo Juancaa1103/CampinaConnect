@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>CampiñaConnect · Comparativa de estilos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,600&family=DM+Sans:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Caveat:wght@400;600&family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --earth: #7A4F2D;
+  --olive: #4A5C2A;
+  --olive-dark: #2F3D1A;
+  --ocre: #C8901F;
+  --stone: #E6D9C2;
+  --cream: #EFE4D0;
+  --smoke: #231C10;
+  --text-sec: #5A4F45;
+  --error: #C44A3B;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: #f5efe2;
+  color: var(--smoke);
+  line-height: 1.5;
+  padding: 30px 20px;
+}
+
+.container { max-width: 1500px; margin: 0 auto; }
+
+/* ─────── HERO ─────── */
+.hero {
+  background: linear-gradient(135deg, var(--olive) 0%, var(--olive-dark) 100%);
+  color: var(--cream);
+  padding: 50px 40px;
+  border-radius: 32px;
+  margin-bottom: 30px;
+  text-align: center;
+}
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 44px; font-weight: 700;
+}
+.hero h1 em { font-style: italic; color: var(--ocre); }
+.hero p { font-size: 17px; opacity: 0.9; margin-top: 12px; }
+
+/* ─────── BLOQUES A vs B ─────── */
+.estilo-block {
+  background: white;
+  border-radius: 24px;
+  padding: 36px 30px;
+  margin-bottom: 28px;
+  box-shadow: 0 4px 20px rgba(35,28,16,0.05);
+}
+.estilo-block.A {
+  background: #FAF5EB;
+  border: 1px solid var(--stone);
+}
+.estilo-block.B {
+  background: #F0E5D2;
+  border: 1px solid #BFA888;
+  position: relative;
+}
+/* Textura de papel en B */
+.estilo-block.B::before {
+  content: '';
+  position: absolute; inset: 0;
+  border-radius: 24px;
+  background-image:
+    radial-gradient(circle at 25% 25%, rgba(122,79,45,0.04) 1px, transparent 1px),
+    radial-gradient(circle at 75% 75%, rgba(122,79,45,0.06) 1.5px, transparent 1.5px),
+    radial-gradient(circle at 50% 50%, rgba(35,28,16,0.03) 1px, transparent 1px);
+  background-size: 18px 18px, 26px 26px, 13px 13px;
+  pointer-events: none;
+}
+
+.estilo-header { margin-bottom: 28px; position: relative; z-index: 1; }
+.estilo-header .tag {
+  display: inline-block;
+  font-size: 11px; font-weight: 700;
+  letter-spacing: 2px;
+  padding: 4px 12px; border-radius: 20px;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+}
+.estilo-block.A .tag { background: var(--olive); color: var(--cream); }
+.estilo-block.B .tag { background: var(--earth); color: var(--cream); }
+
+.estilo-header h2 {
+  font-size: 38px; font-weight: 700;
+}
+.estilo-block.A .estilo-header h2 {
+  font-family: 'Playfair Display', serif;
+  font-style: italic; color: var(--olive-dark);
+}
+.estilo-block.B .estilo-header h2 {
+  font-family: 'Cormorant Garamond', serif;
+  color: var(--earth);
+  letter-spacing: -0.5px;
+}
+.estilo-header p {
+  font-size: 15px; color: var(--text-sec);
+  margin-top: 8px; max-width: 700px;
+}
+
+/* ─────── Detalles del estilo ─────── */
+.detalles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 14px;
+  margin-bottom: 28px;
+}
+.det-card {
+  background: rgba(255,255,255,0.55);
+  border-radius: 14px;
+  padding: 14px;
+  position: relative; z-index: 1;
+}
+.det-card h4 {
+  font-size: 11px; font-weight: 700;
+  color: var(--ocre); text-transform: uppercase;
+  letter-spacing: 0.8px; margin-bottom: 8px;
+}
+.det-card p { font-size: 13px; color: var(--smoke); }
+
+/* ─────── Móviles lado a lado ─────── */
+.phones {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  gap: 24px;
+  position: relative; z-index: 1;
+}
+.phone-wrapper { text-align: center; }
+.phone-wrapper .label {
+  margin-top: 14px;
+  font-weight: 700;
+  color: var(--smoke);
+}
+.estilo-block.A .phone-wrapper .label { font-family: 'Playfair Display', serif; font-style: italic; }
+.estilo-block.B .phone-wrapper .label { font-family: 'Cormorant Garamond', serif; }
+
+.phone {
+  width: 310px; height: 640px;
+  background: #1a1a1a; border-radius: 38px;
+  padding: 10px;
+  box-shadow: 0 14px 30px rgba(35,28,16,0.18);
+}
+.screen {
+  width: 100%; height: 100%;
+  border-radius: 28px;
+  overflow: hidden;
+  position: relative;
+  background: var(--cream);
+}
+.notch {
+  position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+  width: 100px; height: 18px; background: #1a1a1a;
+  border-radius: 0 0 12px 12px; z-index: 100;
+}
+
+/* ════════════════════════════════════════
+   ESTILO A — EDITORIAL ELEGANTE
+   ════════════════════════════════════════ */
+
+/* A · LOGIN */
+.A-login {
+  background: var(--cream);
+}
+.A-login .hdr {
+  background: var(--smoke);
+  height: 280px;
+  border-radius: 0 0 60% 60% / 0 0 40px 40px;
+  padding: 50px 24px 0;
+  position: relative;
+  overflow: hidden;
+}
+/* Patrón decorativo de hojas de olivo */
+.A-login .hdr::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image:
+    radial-gradient(ellipse 8px 18px at 15% 25%, rgba(200,144,31,0.08) 0%, transparent 80%),
+    radial-gradient(ellipse 8px 18px at 85% 35%, rgba(200,144,31,0.06) 0%, transparent 80%),
+    radial-gradient(ellipse 8px 18px at 70% 70%, rgba(200,144,31,0.05) 0%, transparent 80%),
+    radial-gradient(ellipse 8px 18px at 25% 85%, rgba(200,144,31,0.07) 0%, transparent 80%);
+  background-size: 80px 80px;
+}
+.A-login .hdr-content { position: relative; z-index: 1; text-align: center; }
+.A-login .hdr-content .logo {
+  width: 72px; height: 72px; border-radius: 50%;
+  background: var(--cream); margin: 0 auto 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 32px; box-shadow: 0 4px 16px rgba(200,144,31,0.3);
+}
+.A-login .hdr-content h2 {
+  font-family: 'Playfair Display', serif;
+  color: var(--cream);
+  font-size: 30px; font-weight: 700;
+  letter-spacing: 0.5px;
+}
+.A-login .hdr-content em {
+  font-style: italic; color: var(--ocre); display: block;
+  font-size: 14px; font-weight: 400; margin-top: 4px;
+  font-family: 'Playfair Display', serif;
+}
+.A-login .form {
+  margin: -50px 24px 0;
+  background: white;
+  border-radius: 20px;
+  padding: 26px 22px;
+  box-shadow: 0 12px 30px rgba(35,28,16,0.08);
+  position: relative; z-index: 2;
+}
+.A-login .input {
+  background: #FAF5EB;
+  border: 1px solid var(--stone);
+  border-radius: 14px;
+  padding: 13px 16px;
+  margin-bottom: 12px;
+  font-size: 13px;
+  display: flex; align-items: center; gap: 10px;
+}
+.A-login .input.focused {
+  border: 1.5px solid var(--earth);
+  background: #FFF;
+}
+.A-login .input .ic { color: var(--earth); font-size: 14px; }
+.A-login .btn {
+  background: var(--earth);
+  color: var(--cream);
+  padding: 14px;
+  border-radius: 14px;
+  text-align: center;
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.5px;
+  margin-top: 6px;
+}
+.A-login .link {
+  text-align: center;
+  font-size: 12px;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  color: var(--earth);
+  margin-top: 16px;
+}
+.A-login .ornament {
+  text-align: center;
+  color: var(--ocre);
+  font-size: 18px;
+  margin-top: 22px;
+  letter-spacing: 6px;
+}
+
+/* A · MURO */
+.A-muro { background: var(--cream); }
+.A-muro .hdr {
+  background: var(--olive);
+  height: 200px;
+  border-radius: 0 0 36px 36px;
+  padding: 50px 22px 0;
+  position: relative;
+  overflow: hidden;
+}
+.A-muro .hdr::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image:
+    radial-gradient(ellipse 8px 18px at 15% 75%, rgba(255,255,255,0.05) 0%, transparent 80%),
+    radial-gradient(ellipse 8px 18px at 85% 65%, rgba(255,255,255,0.07) 0%, transparent 80%);
+  background-size: 100px 100px;
+}
+.A-muro .hdr-content { position: relative; z-index: 1; }
+.A-muro .saludo {
+  font-family: 'Playfair Display', serif;
+  font-size: 17px; color: rgba(255,255,255,0.85);
+}
+.A-muro .nombre {
+  font-family: 'Playfair Display', serif;
+  font-style: italic; font-weight: 700;
+  color: var(--ocre);
+  font-size: 28px; margin-top: 2px;
+}
+.A-muro .sub {
+  font-size: 12px; color: rgba(255,255,255,0.7);
+  margin-top: 6px;
+  font-style: italic;
+  font-family: 'Playfair Display', serif;
+}
+.A-muro .chips {
+  position: absolute; left: 0; right: 0; bottom: -16px;
+  padding: 0 18px;
+  display: flex; gap: 6px;
+}
+.A-muro .ch {
+  background: white;
+  border-radius: 22px;
+  padding: 7px 13px;
+  font-size: 11px;
+  box-shadow: 0 3px 10px rgba(35,28,16,0.08);
+}
+.A-muro .ch.active { background: var(--ocre); color: white; }
+.A-muro .feed { padding: 30px 16px 80px; }
+.A-muro .post {
+  background: white;
+  border-radius: 18px;
+  padding: 16px;
+  margin-bottom: 12px;
+  box-shadow: 0 6px 20px rgba(35,28,16,0.06);
+  position: relative;
+  border-left: 3px solid var(--earth);
+}
+.A-muro .post .head { display: flex; align-items: center; gap: 10px; }
+.A-muro .post .avt {
+  width: 38px; height: 38px; border-radius: 50%;
+  background: var(--ocre); color: white;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 17px;
+}
+.A-muro .post .name {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700; font-size: 14px;
+}
+.A-muro .post .date {
+  font-size: 10px; color: var(--text-sec); font-style: italic;
+  font-family: 'Playfair Display', serif;
+}
+.A-muro .post .txt { margin-top: 10px; font-size: 12px; }
+.A-muro .post .img {
+  margin-top: 10px;
+  background: linear-gradient(135deg, var(--stone), var(--earth));
+  height: 95px; border-radius: 12px;
+}
+.A-muro .post .like {
+  margin-top: 10px;
+  display: flex; align-items: center; gap: 6px;
+  font-size: 12px;
+}
+.A-muro .heart { color: var(--error); font-size: 15px; }
+
+/* A · COMERCIOS */
+.A-com { background: var(--cream); }
+.A-com .hdr {
+  background: var(--olive);
+  height: 180px;
+  border-radius: 0 0 36px 36px;
+  padding: 50px 22px 0;
+  position: relative;
+  overflow: hidden;
+}
+.A-com .hdr::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image:
+    radial-gradient(ellipse 10px 22px at 80% 30%, rgba(255,255,255,0.05) 0%, transparent 80%),
+    radial-gradient(ellipse 8px 18px at 20% 70%, rgba(255,255,255,0.04) 0%, transparent 80%);
+  background-size: 120px 120px;
+}
+.A-com h2 {
+  font-family: 'Playfair Display', serif;
+  color: var(--cream);
+  font-size: 28px; font-weight: 700;
+  position: relative; z-index: 1;
+}
+.A-com .sub {
+  font-style: italic; color: rgba(255,255,255,0.7);
+  font-size: 12px; margin-top: 2px;
+  font-family: 'Playfair Display', serif;
+  position: relative; z-index: 1;
+}
+.A-com .search {
+  position: absolute; bottom: -22px; left: 16px; right: 16px;
+  background: white; border-radius: 16px;
+  padding: 13px 16px;
+  display: flex; align-items: center; gap: 10px;
+  font-size: 13px;
+  box-shadow: 0 8px 20px rgba(35,28,16,0.1);
+  font-style: italic;
+  color: var(--text-sec);
+}
+.A-com .search .ic { color: var(--earth); font-size: 15px; }
+.A-com .chips {
+  margin-top: 38px; padding: 0 16px;
+  display: flex; gap: 6px; overflow-x: auto;
+}
+.A-com .ch {
+  background: white; border-radius: 22px;
+  padding: 7px 14px; font-size: 11px;
+  font-family: 'DM Sans'; font-weight: 500;
+  white-space: nowrap;
+}
+.A-com .ch.active { background: var(--ocre); color: white; }
+.A-com .lista { padding: 16px; }
+.A-com .card {
+  background: white; border-radius: 18px;
+  padding: 13px;
+  display: flex; align-items: center; gap: 12px;
+  margin-bottom: 10px;
+  box-shadow: 0 4px 14px rgba(35,28,16,0.05);
+  position: relative;
+}
+.A-com .card .ava {
+  width: 50px; height: 50px; border-radius: 50%;
+  background: var(--stone);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px;
+}
+.A-com .card .info { flex: 1; }
+.A-com .card .nm {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700; font-size: 14px;
+}
+.A-com .card .tp { font-size: 11px; color: var(--text-sec); font-style: italic; }
+.A-com .card .dr {
+  font-size: 10px; color: var(--text-sec);
+  margin-top: 4px;
+}
+.A-com .card .rt {
+  position: absolute; top: 12px; right: 12px;
+  font-size: 11px; font-weight: 700;
+}
+.A-com .card .rt .s { color: var(--ocre); }
+
+/* ════════════════════════════════════════
+   ESTILO B — RÚSTICO ARTESANAL
+   ════════════════════════════════════════ */
+
+/* B · LOGIN */
+.B-login { background: #EBDBC0; position: relative; overflow: hidden; }
+/* Textura papel B */
+.B-login::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image:
+    radial-gradient(circle at 30% 20%, rgba(122,79,45,0.06) 1px, transparent 1.5px),
+    radial-gradient(circle at 70% 60%, rgba(35,28,16,0.04) 1.2px, transparent 1.5px),
+    radial-gradient(circle at 15% 80%, rgba(122,79,45,0.08) 1px, transparent 1.5px);
+  background-size: 14px 14px, 20px 20px, 11px 11px;
+  pointer-events: none;
+}
+.B-login .hdr {
+  background: var(--smoke);
+  height: 250px;
+  padding: 50px 24px 0;
+  position: relative;
+  border-bottom: 3px solid var(--ocre);
+  clip-path: polygon(0 0, 100% 0, 100% 88%, 80% 100%, 50% 92%, 20% 100%, 0 88%);
+}
+.B-login .hdr-content { text-align: center; }
+.B-login .logo-stamp {
+  width: 80px; height: 80px; margin: 0 auto 12px;
+  border-radius: 50%;
+  background: var(--ocre);
+  border: 3px dashed rgba(255,255,255,0.4);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 34px;
+  position: relative;
+  box-shadow: inset 0 0 0 2px var(--ocre), 0 4px 12px rgba(0,0,0,0.3);
+}
+.B-login h2 {
+  font-family: 'Crimson Pro', serif;
+  font-weight: 700;
+  color: var(--cream);
+  font-size: 30px;
+  letter-spacing: 1px;
+}
+.B-login .scribble {
+  font-family: 'Caveat', cursive;
+  color: var(--ocre);
+  font-size: 20px;
+  margin-top: 2px;
+  transform: rotate(-2deg);
+  display: inline-block;
+}
+.B-login .form {
+  margin: -30px 22px 0;
+  background: #FAF4E6;
+  border-radius: 6px;
+  padding: 26px 22px;
+  border: 1px solid #BFA888;
+  box-shadow: 4px 4px 0 rgba(122,79,45,0.15);
+  position: relative; z-index: 2;
+}
+.B-login .form::before {
+  content: '~';
+  position: absolute; top: 8px; right: 14px;
+  color: var(--ocre);
+  font-size: 22px;
+  font-family: 'Caveat', cursive;
+}
+.B-login .label-handwritten {
+  font-family: 'Caveat', cursive;
+  font-size: 16px;
+  color: var(--earth);
+  margin-bottom: 4px;
+}
+.B-login .input {
+  background: white;
+  border: 1.5px solid #BFA888;
+  border-radius: 4px;
+  padding: 12px 16px;
+  margin-bottom: 14px;
+  font-size: 13px;
+  display: flex; align-items: center; gap: 10px;
+  font-family: 'Special Elite', monospace;
+}
+.B-login .input.focused {
+  border: 1.5px solid var(--earth);
+  box-shadow: 2px 2px 0 rgba(122,79,45,0.15);
+}
+.B-login .input .ic { color: var(--earth); }
+.B-login .btn {
+  background: var(--earth);
+  color: var(--cream);
+  padding: 14px;
+  border-radius: 4px;
+  text-align: center;
+  font-family: 'Crimson Pro', serif;
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  box-shadow: 4px 4px 0 rgba(0,0,0,0.2);
+  margin-top: 8px;
+}
+.B-login .link {
+  text-align: center;
+  font-family: 'Caveat', cursive;
+  font-size: 18px;
+  color: var(--earth);
+  margin-top: 18px;
+  text-decoration: underline;
+  text-decoration-style: wavy;
+  text-decoration-color: var(--ocre);
+}
+
+/* B · MURO */
+.B-muro { background: #EBDBC0; position: relative; overflow: hidden; }
+.B-muro::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image:
+    radial-gradient(circle at 30% 20%, rgba(122,79,45,0.05) 1px, transparent 1.5px),
+    radial-gradient(circle at 70% 60%, rgba(35,28,16,0.04) 1.2px, transparent 1.5px);
+  background-size: 14px 14px, 20px 20px;
+  pointer-events: none;
+}
+.B-muro .hdr {
+  background: var(--olive);
+  height: 200px;
+  padding: 50px 22px 0;
+  position: relative;
+  clip-path: polygon(0 0, 100% 0, 100% 92%, 75% 100%, 50% 94%, 25% 100%, 0 92%);
+  border-bottom: 2px solid var(--ocre);
+}
+.B-muro .saludo {
+  font-family: 'Crimson Pro', serif;
+  font-size: 18px; color: rgba(255,255,255,0.85);
+}
+.B-muro .nombre {
+  font-family: 'Caveat', cursive;
+  font-weight: 700;
+  color: var(--ocre);
+  font-size: 36px;
+  margin-top: -4px;
+  transform: rotate(-1deg);
+  display: inline-block;
+  text-shadow: 2px 2px 0 rgba(35,28,16,0.3);
+}
+.B-muro .sub {
+  font-family: 'Crimson Pro', serif;
+  font-style: italic;
+  font-size: 13px;
+  color: rgba(255,255,255,0.7);
+  margin-top: 8px;
+}
+.B-muro .chips {
+  position: absolute; left: 0; right: 0; bottom: -10px;
+  padding: 0 18px;
+  display: flex; gap: 6px;
+}
+.B-muro .ch {
+  background: #FAF4E6;
+  border: 1.5px solid #BFA888;
+  border-radius: 18px;
+  padding: 6px 12px;
+  font-size: 11px;
+  font-family: 'DM Sans'; font-weight: 600;
+  box-shadow: 2px 2px 0 rgba(0,0,0,0.08);
+}
+.B-muro .ch.active { background: var(--ocre); color: white; border-color: var(--ocre); }
+.B-muro .feed { padding: 28px 16px 80px; }
+.B-muro .post {
+  background: #FAF4E6;
+  border: 1px solid #BFA888;
+  border-radius: 6px;
+  padding: 16px;
+  margin-bottom: 14px;
+  box-shadow: 4px 4px 0 rgba(122,79,45,0.15);
+  position: relative;
+}
+.B-muro .post::after {
+  content: '';
+  position: absolute; top: -6px; right: 14px;
+  width: 26px; height: 16px;
+  background: var(--ocre);
+  transform: rotate(-3deg);
+  opacity: 0.85;
+}
+.B-muro .post .head { display: flex; align-items: center; gap: 10px; }
+.B-muro .post .avt {
+  width: 40px; height: 40px; border-radius: 50%;
+  background: var(--ocre);
+  border: 2px solid var(--smoke);
+  color: white;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+}
+.B-muro .post .name {
+  font-family: 'Crimson Pro', serif;
+  font-weight: 700; font-size: 14px;
+}
+.B-muro .post .date {
+  font-family: 'Caveat', cursive;
+  font-size: 13px;
+  color: var(--text-sec);
+}
+.B-muro .post .txt {
+  margin-top: 10px;
+  font-family: 'Special Elite', monospace;
+  font-size: 11px;
+  line-height: 1.6;
+}
+.B-muro .post .img {
+  margin-top: 10px;
+  background: linear-gradient(135deg, var(--earth), var(--ocre));
+  height: 95px; border-radius: 4px;
+  border: 2px solid var(--smoke);
+}
+.B-muro .post .like {
+  margin-top: 12px;
+  display: flex; align-items: center; gap: 6px;
+}
+.B-muro .heart {
+  color: var(--error);
+  font-size: 18px;
+  text-shadow: 1px 1px 0 rgba(0,0,0,0.2);
+}
+.B-muro .post .like-n {
+  font-family: 'Caveat', cursive;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* B · COMERCIOS */
+.B-com { background: #EBDBC0; position: relative; overflow: hidden; }
+.B-com::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image:
+    radial-gradient(circle at 30% 20%, rgba(122,79,45,0.06) 1px, transparent 1.5px),
+    radial-gradient(circle at 70% 60%, rgba(35,28,16,0.04) 1.2px, transparent 1.5px);
+  background-size: 14px 14px, 20px 20px;
+  pointer-events: none;
+}
+.B-com .hdr {
+  background: var(--olive);
+  height: 180px;
+  padding: 50px 22px 0;
+  position: relative;
+  clip-path: polygon(0 0, 100% 0, 100% 85%, 80% 100%, 50% 90%, 20% 100%, 0 85%);
+  border-bottom: 2px solid var(--ocre);
+}
+.B-com h2 {
+  font-family: 'Crimson Pro', serif;
+  color: var(--cream);
+  font-size: 30px; font-weight: 700;
+  letter-spacing: 0.5px;
+}
+.B-com .sub {
+  font-family: 'Caveat', cursive;
+  color: var(--ocre);
+  font-size: 18px;
+  transform: rotate(-1deg);
+  display: inline-block;
+  text-shadow: 1px 1px 0 rgba(0,0,0,0.2);
+}
+.B-com .search {
+  position: absolute; bottom: -16px; left: 18px; right: 18px;
+  background: #FAF4E6;
+  border: 1.5px solid var(--smoke);
+  border-radius: 6px;
+  padding: 13px 16px;
+  display: flex; align-items: center; gap: 10px;
+  font-size: 13px;
+  font-family: 'Special Elite', monospace;
+  color: var(--text-sec);
+  box-shadow: 4px 4px 0 rgba(0,0,0,0.15);
+}
+.B-com .search .ic { color: var(--earth); font-size: 16px; }
+.B-com .chips {
+  margin-top: 36px; padding: 0 16px;
+  display: flex; gap: 6px; overflow-x: auto;
+}
+.B-com .ch {
+  background: #FAF4E6;
+  border: 1.5px solid #BFA888;
+  border-radius: 18px;
+  padding: 6px 12px; font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.B-com .ch.active { background: var(--ocre); color: white; border-color: var(--ocre); }
+.B-com .lista { padding: 14px; }
+.B-com .card {
+  background: #FAF4E6;
+  border: 1px solid #BFA888;
+  border-radius: 6px;
+  padding: 13px;
+  display: flex; align-items: center; gap: 12px;
+  margin-bottom: 10px;
+  box-shadow: 3px 3px 0 rgba(122,79,45,0.15);
+  position: relative;
+}
+.B-com .card .ava {
+  width: 50px; height: 50px; border-radius: 50%;
+  background: var(--ocre);
+  border: 2px solid var(--smoke);
+  color: white;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px;
+}
+.B-com .card .info { flex: 1; }
+.B-com .card .nm {
+  font-family: 'Crimson Pro', serif;
+  font-weight: 700; font-size: 14px;
+}
+.B-com .card .tp {
+  font-family: 'Caveat', cursive;
+  font-size: 14px; color: var(--earth);
+}
+.B-com .card .dr {
+  font-size: 10px; color: var(--text-sec);
+  margin-top: 2px;
+  font-family: 'Special Elite', monospace;
+}
+.B-com .card .rt {
+  position: absolute; top: 10px; right: 10px;
+  background: var(--ocre);
+  color: white;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-family: 'Crimson Pro', serif;
+  font-weight: 700;
+  font-size: 11px;
+  border: 1.5px solid var(--smoke);
+  transform: rotate(3deg);
+}
+
+/* ─────── HELP ─────── */
+.veredicto {
+  background: white;
+  border-radius: 24px;
+  padding: 36px;
+  margin-top: 30px;
+  text-align: center;
+}
+.veredicto h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 30px;
+  color: var(--olive-dark);
+  margin-bottom: 14px;
+}
+.veredicto p {
+  max-width: 700px; margin: 0 auto 20px;
+  color: var(--text-sec);
+}
+.opcs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+.opc {
+  background: var(--cream);
+  padding: 20px;
+  border-radius: 18px;
+  text-align: left;
+}
+.opc h4 { font-family: 'Playfair Display', serif; font-size: 18px; margin-bottom: 8px; }
+.opc.A { border-left: 4px solid var(--olive); }
+.opc.B { border-left: 4px solid var(--earth); }
+.opc ul { margin-left: 20px; font-size: 13px; line-height: 1.7; }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <div class="hero">
+    <h1>¿<em>A</em> o <em>B</em>?</h1>
+    <p>Dos direcciones de estilo para CampiñaConnect. Elige la que te llegue al corazón.</p>
+  </div>
+
+  <!-- ═══════════════════════ ESTILO A ═══════════════════════ -->
+  <div class="estilo-block A">
+    <div class="estilo-header">
+      <span class="tag">Opción A</span>
+      <h2>Editorial elegante</h2>
+      <p>Tipografía <strong>Playfair Display</strong> generosa, cursivas para nombres, patrones de hojas de olivo en headers, sombras grandes y suaves. Sensación de revista de campo, sofisticada pero cálida.</p>
+    </div>
+
+    <div class="detalles">
+      <div class="det-card">
+        <h4>Tipografía</h4>
+        <p style="font-family: 'Playfair Display', serif; font-style: italic; font-size: 22px;">Playfair Display</p>
+      </div>
+      <div class="det-card">
+        <h4>Esquinas</h4>
+        <p>Generosas 16-20dp, todas suaves y redondas</p>
+      </div>
+      <div class="det-card">
+        <h4>Decoración</h4>
+        <p>Hojas de olivo difuminadas, ornamentos · · ·</p>
+      </div>
+      <div class="det-card">
+        <h4>Sombras</h4>
+        <p>Grandes 12-20dp blur, sutiles</p>
+      </div>
+    </div>
+
+    <div class="phones">
+
+      <!-- A LOGIN -->
+      <div class="phone-wrapper">
+        <div class="phone"><div class="screen A-login">
+          <div class="notch"></div>
+          <div class="hdr">
+            <div class="hdr-content">
+              <div class="logo">🌾</div>
+              <h2>CampiñaConnect</h2>
+              <em>el comercio de la Campiña en tu mano</em>
+            </div>
+          </div>
+          <div class="form">
+            <div class="input focused">
+              <span class="ic">✉</span><span>maria@gmail.com</span>
+            </div>
+            <div class="input">
+              <span class="ic">🔒</span><span>••••••••</span>
+            </div>
+            <div class="btn">Entrar</div>
+            <div class="link">¿Nuevo? Regístrate</div>
+            <div class="ornament">· · ·</div>
+          </div>
+        </div></div>
+        <div class="label">Login</div>
+      </div>
+
+      <!-- A MURO -->
+      <div class="phone-wrapper">
+        <div class="phone"><div class="screen A-muro">
+          <div class="notch"></div>
+          <div class="hdr">
+            <div class="hdr-content">
+              <div class="saludo">Hola,</div>
+              <div class="nombre">María!</div>
+              <div class="sub">Lo que se cuece en la Campiña</div>
+            </div>
+            <div class="chips">
+              <div class="ch active">Todo</div>
+              <div class="ch">Alimentos</div>
+              <div class="ch">Artesanía</div>
+            </div>
+          </div>
+          <div class="feed">
+            <div class="post">
+              <div class="head">
+                <div class="avt">🥖</div>
+                <div>
+                  <div class="name">Panadería Pepe</div>
+                  <div class="date">hace 2 horas</div>
+                </div>
+              </div>
+              <div class="txt">Hoy a las 7 saco las palmeras recién hechas</div>
+              <div class="img"></div>
+              <div class="like"><span class="heart">♥</span> 12</div>
+            </div>
+            <div class="post">
+              <div class="head">
+                <div class="avt">🍷</div>
+                <div>
+                  <div class="name">Bar Munoz</div>
+                  <div class="date">ayer</div>
+                </div>
+              </div>
+              <div class="txt">El sábado al cierre, rebujito 2x1</div>
+              <div class="like"><span class="heart">♥</span> 7</div>
+            </div>
+          </div>
+        </div></div>
+        <div class="label">Muro</div>
+      </div>
+
+      <!-- A COMERCIOS -->
+      <div class="phone-wrapper">
+        <div class="phone"><div class="screen A-com">
+          <div class="notch"></div>
+          <div class="hdr">
+            <h2>Comercios</h2>
+            <div class="sub">Descubre lo que ofrece la Campiña</div>
+            <div class="search">
+              <span class="ic">🔎</span><span>Buscar por nombre o tipo</span>
+            </div>
+          </div>
+          <div class="chips">
+            <div class="ch active">Todos</div>
+            <div class="ch">Alimentos</div>
+            <div class="ch">Artesanía</div>
+            <div class="ch">Bares</div>
+          </div>
+          <div class="lista">
+            <div class="card">
+              <div class="ava">🥖</div>
+              <div class="info">
+                <div class="nm">Panadería Pepe</div>
+                <div class="tp">Panadería</div>
+                <div class="dr">📍 C/ Real, 12</div>
+              </div>
+              <div class="rt"><span class="s">★</span> 4.8</div>
+            </div>
+            <div class="card">
+              <div class="ava">🍷</div>
+              <div class="info">
+                <div class="nm">Bar Munoz</div>
+                <div class="tp">Bar y tapería</div>
+                <div class="dr">📍 Plaza España, 4</div>
+              </div>
+              <div class="rt"><span class="s">★</span> 4.5</div>
+            </div>
+            <div class="card">
+              <div class="ava">🌾</div>
+              <div class="info">
+                <div class="nm">Artesanía Sol</div>
+                <div class="tp">Artesanía local</div>
+                <div class="dr">📍 C/ Olivar, 7</div>
+              </div>
+              <div class="rt"><span class="s">★</span> 4.9</div>
+            </div>
+          </div>
+        </div></div>
+        <div class="label">Comercios</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══════════════════════ ESTILO B ═══════════════════════ -->
+  <div class="estilo-block B">
+    <div class="estilo-header">
+      <span class="tag">Opción B</span>
+      <h2>Rústico artesanal</h2>
+      <p>Tipografía <strong>Crimson Pro</strong> + <strong>Caveat</strong> manuscrita + <strong>Special Elite</strong> tipo máquina de escribir, textura papel reciclado, bordes irregulares, sombras 'duras' tipo sello, acentos manuscritos. Sensación de cuaderno, mercado artesano, hecho a mano.</p>
+    </div>
+
+    <div class="detalles">
+      <div class="det-card">
+        <h4>Tipografía</h4>
+        <p style="font-family: 'Caveat', cursive; font-size: 26px;">Manuscrita + serif</p>
+      </div>
+      <div class="det-card">
+        <h4>Esquinas</h4>
+        <p>4-6dp, casi cuadradas, "papel cortado"</p>
+      </div>
+      <div class="det-card">
+        <h4>Decoración</h4>
+        <p>Sellos, ondas, manuscrito, textura papel</p>
+      </div>
+      <div class="det-card">
+        <h4>Sombras</h4>
+        <p>Duras 4x4dp tipo "estampa"</p>
+      </div>
+    </div>
+
+    <div class="phones">
+
+      <!-- B LOGIN -->
+      <div class="phone-wrapper">
+        <div class="phone"><div class="screen B-login">
+          <div class="notch"></div>
+          <div class="hdr">
+            <div class="hdr-content">
+              <div class="logo-stamp">🌾</div>
+              <h2>CAMPIÑACONNECT</h2>
+              <div class="scribble">el comercio de tu pueblo</div>
+            </div>
+          </div>
+          <div class="form">
+            <div class="label-handwritten">Tu correo</div>
+            <div class="input focused">
+              <span class="ic">✉</span><span>maria@gmail.com</span>
+            </div>
+            <div class="label-handwritten">Contraseña</div>
+            <div class="input">
+              <span class="ic">🔒</span><span>••••••••</span>
+            </div>
+            <div class="btn">ENTRAR</div>
+            <div class="link">¿Nuevo? Regístrate aquí</div>
+          </div>
+        </div></div>
+        <div class="label">Login</div>
+      </div>
+
+      <!-- B MURO -->
+      <div class="phone-wrapper">
+        <div class="phone"><div class="screen B-muro">
+          <div class="notch"></div>
+          <div class="hdr">
+            <div class="saludo">Hola,</div>
+            <div class="nombre">María!</div>
+            <div class="sub">Lo que se cuece hoy</div>
+            <div class="chips">
+              <div class="ch active">Todo</div>
+              <div class="ch">Alimentos</div>
+              <div class="ch">Bares</div>
+            </div>
+          </div>
+          <div class="feed">
+            <div class="post">
+              <div class="head">
+                <div class="avt">🥖</div>
+                <div>
+                  <div class="name">Panadería Pepe</div>
+                  <div class="date">hace 2 h</div>
+                </div>
+              </div>
+              <div class="txt">Hoy a las 7 saco las palmeras recién hechas</div>
+              <div class="img"></div>
+              <div class="like"><span class="heart">♥</span> <span class="like-n">12</span></div>
+            </div>
+            <div class="post">
+              <div class="head">
+                <div class="avt">🍷</div>
+                <div>
+                  <div class="name">Bar Munoz</div>
+                  <div class="date">ayer</div>
+                </div>
+              </div>
+              <div class="txt">El sábado al cierre, rebujito 2x1</div>
+              <div class="like"><span class="heart">♥</span> <span class="like-n">7</span></div>
+            </div>
+          </div>
+        </div></div>
+        <div class="label">Muro</div>
+      </div>
+
+      <!-- B COMERCIOS -->
+      <div class="phone-wrapper">
+        <div class="phone"><div class="screen B-com">
+          <div class="notch"></div>
+          <div class="hdr">
+            <h2>COMERCIOS</h2>
+            <div class="sub">de la Campiña Sur</div>
+            <div class="search">
+              <span class="ic">🔎</span><span>Buscar comercio...</span>
+            </div>
+          </div>
+          <div class="chips">
+            <div class="ch active">Todos</div>
+            <div class="ch">Alimentos</div>
+            <div class="ch">Artesanía</div>
+            <div class="ch">Bares</div>
+          </div>
+          <div class="lista">
+            <div class="card">
+              <div class="ava">🥖</div>
+              <div class="info">
+                <div class="nm">Panadería Pepe</div>
+                <div class="tp">panadería</div>
+                <div class="dr">C/ Real, 12</div>
+              </div>
+              <div class="rt">★ 4.8</div>
+            </div>
+            <div class="card">
+              <div class="ava">🍷</div>
+              <div class="info">
+                <div class="nm">Bar Munoz</div>
+                <div class="tp">bar y tapería</div>
+                <div class="dr">Plaza España, 4</div>
+              </div>
+              <div class="rt">★ 4.5</div>
+            </div>
+            <div class="card">
+              <div class="ava">🌾</div>
+              <div class="info">
+                <div class="nm">Artesanía Sol</div>
+                <div class="tp">artesanía local</div>
+                <div class="dr">C/ Olivar, 7</div>
+              </div>
+              <div class="rt">★ 4.9</div>
+            </div>
+          </div>
+        </div></div>
+        <div class="label">Comercios</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══════════════════════ VEREDICTO ═══════════════════════ -->
+  <div class="veredicto">
+    <h3>¿Cuál encaja mejor con tu visión?</h3>
+    <p>Las dos opciones funcionan. La diferencia es de personalidad. Aquí tienes el resumen para decidir:</p>
+
+    <div class="opcs">
+      <div class="opc A">
+        <h4>📖 A — Editorial elegante</h4>
+        <ul>
+          <li>Aspecto más profesional</li>
+          <li>Lecturable y limpio</li>
+          <li>Encaja en cualquier contexto</li>
+          <li>Más fácil de mantener</li>
+          <li>Sensación de "Conde Nast Traveler" rural</li>
+          <li>Apto para crecer a otras comarcas</li>
+        </ul>
+      </div>
+      <div class="opc B">
+        <h4>🌾 B — Rústico artesanal</h4>
+        <ul>
+          <li>Muchísima personalidad</li>
+          <li>Único, memorable</li>
+          <li>Muy ligado a la Campiña</li>
+          <li>Sensación "mercado artesano"</li>
+          <li>Riesgo: algunos lo pueden ver "demasiado"</li>
+          <li>Más difícil de mantener consistente</li>
+        </ul>
+      </div>
+    </div>
+
+    <p style="margin-top: 28px; font-style: italic;">Si quieres una <strong>tercera vía</strong>, también podemos hacer una mezcla: tipografía de A + textura sutil y sellos discretos de B. Coméntame y lo afino.</p>
+  </div>
+
+</div>
+
+</body>
+</html>
