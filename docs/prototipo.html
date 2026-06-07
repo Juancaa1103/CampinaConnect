@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CampiñaConnect · Prototipo navegable</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Caveat:wght@400;600&display=swap" rel="stylesheet">
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        earth: '#7A4F2D',
+        'earth-d': '#5C3A1F',
+        olive: '#4A5C2A',
+        'olive-d': '#2F3D1A',
+        ocre: '#C8901F',
+        'ocre-l': '#E0A93A',
+        stone: '#E6D9C2',
+        cream: '#EFE4D0',
+        'cream-l': '#F7EFDE',
+        smoke: '#231C10',
+        sec: '#7A6B5C',
+        err: '#C44A3B',
+      },
+      fontFamily: {
+        serif: ['"Playfair Display"', 'serif'],
+        cor: ['"Cormorant Garamond"', 'serif'],
+        hand: ['Caveat', 'cursive'],
+        sans: ['"DM Sans"', 'sans-serif'],
+      }
+    }
+  }
+}
+</script>
+<style>
+body{
+  background:
+    radial-gradient(at 20% 10%, rgba(200,144,31,0.06) 0%, transparent 50%),
+    radial-gradient(at 80% 70%, rgba(74,92,42,0.06) 0%, transparent 50%),
+    #f5efe2;
+  background-attachment:fixed;
+}
+.phone{
+  width:340px; height:720px;
+  background:#EFE4D0;
+  border-radius:42px;
+  box-shadow:
+    0 30px 60px rgba(35,28,16,0.18),
+    0 6px 18px rgba(35,28,16,0.08),
+    inset 0 0 0 9px #231C10,
+    inset 0 0 0 11px #5C3A1F;
+  position:relative; overflow:hidden;
+  margin:auto;
+}
+.phone .notch{
+  position:absolute; top:11px; left:50%; transform:translateX(-50%);
+  width:100px; height:24px; background:#231C10;
+  border-radius:0 0 14px 14px; z-index:60;
+}
+.screen{
+  position:absolute; inset:11px; border-radius:32px; overflow:hidden;
+  background:#EFE4D0;
+  display:flex; flex-direction:column;
+}
+/* Foto Azuaga simulada vía SVG/gradient */
+.azuaga-photo{
+  background:
+    linear-gradient(180deg, rgba(35,28,16,0.55) 0%, rgba(35,28,16,0.15) 35%, rgba(35,28,16,0.55) 100%),
+    linear-gradient(135deg, #5B8A3E 0%, #3F6B2F 35%, #2C4D21 65%, #1E3618 100%);
+  position:relative;
+}
+.azuaga-photo::before{
+  content:""; position:absolute; inset:0;
+  background:
+    radial-gradient(circle at 78% 22%, rgba(232,155,31,0.45) 0%, transparent 18%),
+    radial-gradient(circle at 10% 70%, rgba(0,0,0,0.18) 0%, transparent 25%);
+}
+.azuaga-photo::after{
+  content:""; position:absolute; inset:0;
+  background:
+    /* siluetas de árboles */
+    radial-gradient(ellipse 22px 32px at 12% 80%, #1E3618 0%, transparent 70%),
+    radial-gradient(ellipse 20px 30px at 88% 82%, #1E3618 0%, transparent 70%),
+    /* colinas */
+    linear-gradient(to top, #2C4D21 0, #2C4D21 18%, transparent 18%);
+}
+.shadow-soft{ box-shadow:0 4px 14px rgba(35,28,16,0.06); }
+.shadow-card{ box-shadow:0 6px 20px rgba(35,28,16,0.10); }
+
+/* Hide all screens by default, show via JS */
+.scr{ display:none; }
+.scr.active{ display:block; }
+
+/* Nav button states */
+.nav-btn{ transition:all .15s; }
+.nav-btn.active{ background:#7A4F2D; color:#EFE4D0; transform:translateY(-1px); box-shadow:0 6px 14px rgba(122,79,45,.3); }
+
+/* Pequeñas líneas decorativas */
+.wave-under svg{ width:80px; height:6px; }
+</style>
+</head>
+<body class="font-sans text-smoke">
+
+<!-- ─────────── HERO ─────────── -->
+<header class="max-w-6xl mx-auto px-6 pt-10 pb-6 text-center">
+  <div class="font-hand text-2xl text-earth -mb-1">desde Azuaga, con cariño</div>
+  <h1 class="font-serif text-4xl md:text-5xl text-smoke font-bold">CampiñaConnect <em class="text-earth font-medium">·</em> Prototipo</h1>
+  <p class="mt-3 text-sec font-cor italic text-lg">Navega las pantallas como si fuese la app real. Pulsa los botones para cambiar de vista.</p>
+</header>
+
+<!-- ─────────── NAV ─────────── -->
+<nav class="sticky top-0 z-50 bg-cream-l/90 backdrop-blur border-y border-stone">
+  <div class="max-w-6xl mx-auto px-4 py-3 flex gap-2 flex-wrap justify-center">
+    <button data-target="login" class="nav-btn active font-serif italic px-4 py-2 rounded-full bg-white text-earth font-semibold text-sm border border-stone">Login</button>
+    <button data-target="register" class="nav-btn font-serif italic px-4 py-2 rounded-full bg-white text-earth font-semibold text-sm border border-stone">Registro</button>
+    <button data-target="muro" class="nav-btn font-serif italic px-4 py-2 rounded-full bg-white text-earth font-semibold text-sm border border-stone">Muro</button>
+    <button data-target="mapa" class="nav-btn font-serif italic px-4 py-2 rounded-full bg-white text-earth font-semibold text-sm border border-stone">Mapa</button>
+    <button data-target="comercios" class="nav-btn font-serif italic px-4 py-2 rounded-full bg-white text-earth font-semibold text-sm border border-stone">Comercios</button>
+    <button data-target="detalle" class="nav-btn font-serif italic px-4 py-2 rounded-full bg-white text-earth font-semibold text-sm border border-stone">Detalle</button>
+    <button data-target="perfil" class="nav-btn font-serif italic px-4 py-2 rounded-full bg-white text-earth font-semibold text-sm border border-stone">Perfil</button>
+    <button data-target="nuevocom" class="nav-btn font-serif italic px-4 py-2 rounded-full bg-white text-earth font-semibold text-sm border border-stone">Nuevo comercio</button>
+    <button data-target="nuevapub" class="nav-btn font-serif italic px-4 py-2 rounded-full bg-white text-earth font-semibold text-sm border border-stone">Nueva publicación</button>
+    <button data-target="ubicacion" class="nav-btn font-serif italic px-4 py-2 rounded-full bg-white text-earth font-semibold text-sm border border-stone">Ubicación</button>
+    <button data-target="admin" class="nav-btn font-serif italic px-4 py-2 rounded-full bg-white text-earth font-semibold text-sm border border-stone">Admin</button>
+  </div>
+</nav>
+
+<main class="max-w-6xl mx-auto px-4 py-10">
+
+<!-- ═════════════════ LOGIN ═════════════════ -->
+<section id="login" class="scr active">
+  <div class="text-center mb-4 font-hand text-earth text-xl">— Bienvenida —</div>
+  <div class="phone">
+    <div class="notch"></div>
+    <div class="screen">
+      <div class="flex justify-between items-center px-5 pt-3.5 text-xs font-semibold">
+        <span>9:41</span><span>●●● ▮</span>
+      </div>
+
+      <!-- Header foto Azuaga -->
+      <div class="azuaga-photo h-[260px] -mt-1 rounded-b-3xl flex flex-col justify-center items-center text-cream relative overflow-hidden">
+        <div class="z-10 text-center px-5">
+          <div class="font-hand text-ocre-l text-2xl">tu pueblo en el bolsillo</div>
+          <div class="font-serif text-3xl font-bold mt-1">Campiña<em class="text-ocre-l font-medium">Connect</em></div>
+          <div class="font-cor italic text-sm opacity-90 mt-1">·  tu pueblo, en el bolsillo  ·</div>
+        </div>
+      </div>
+
+      <div class="px-6 pt-6 pb-4">
+        <div class="font-serif italic text-ocre text-xs">bienvenido,</div>
+        <div class="font-serif text-2xl text-smoke font-bold">Hola de nuevo</div>
+        <div class="font-cor italic text-sec text-sm mt-0.5">Identifícate para entrar al pueblo</div>
+
+        <div class="mt-5">
+          <label class="text-[10px] font-bold uppercase tracking-widest text-earth">Correo</label>
+          <div class="mt-1 bg-white border-2 border-earth rounded-2xl px-3.5 py-3 text-sm">juan@azuaga.es</div>
+        </div>
+        <div class="mt-3">
+          <label class="text-[10px] font-bold uppercase tracking-widest text-earth">Contraseña</label>
+          <div class="mt-1 bg-white border border-stone rounded-2xl px-3.5 py-3 text-sm text-sec">• • • • • • • •</div>
+        </div>
+
+        <button class="mt-5 w-full py-3.5 bg-gradient-to-br from-earth to-earth-d text-cream rounded-2xl font-semibold text-sm tracking-wide shadow-card">Entrar <em class="font-serif italic text-ocre-l font-normal">·</em> al pueblo</button>
+
+        <div class="flex items-center gap-2 my-3 text-sec">
+          <div class="flex-1 h-px bg-stone"></div>
+          <span class="font-cor italic text-xs">o</span>
+          <div class="flex-1 h-px bg-stone"></div>
+        </div>
+        <div class="text-center text-xs text-sec">¿Aún no eres vecino? <a class="text-earth font-bold underline">Regístrate</a></div>
+      </div>
+
+      <div class="absolute bottom-3 left-0 right-0 text-center font-hand text-sec text-sm opacity-70">— de Azuaga, con cariño —</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════════ REGISTER ═════════════════ -->
+<section id="register" class="scr">
+  <div class="text-center mb-4 font-hand text-earth text-xl">— Hazte vecino —</div>
+  <div class="phone">
+    <div class="notch"></div>
+    <div class="screen">
+      <div class="flex justify-between items-center px-5 pt-3.5 text-xs font-semibold"><span>9:41</span><span>●●● ▮</span></div>
+      <div class="azuaga-photo h-[170px] rounded-b-3xl relative flex flex-col items-center justify-center text-cream">
+        <div class="absolute top-3 left-3 w-8 h-8 rounded-xl bg-cream/20 backdrop-blur flex items-center justify-center text-cream">‹</div>
+        <div class="z-10 text-center">
+          <div class="font-serif italic text-ocre text-xs">hazte vecino</div>
+          <div class="font-serif text-xl font-bold">Únete a CampiñaConnect</div>
+          <div class="font-cor italic text-xs opacity-90 mt-0.5">·  un par de datos y a la plaza  ·</div>
+        </div>
+      </div>
+
+      <div class="flex-1 overflow-auto px-5 py-4">
+        <div class="text-xs font-bold uppercase tracking-widest text-earth mb-2">Soy</div>
+        <div class="flex gap-2">
+          <div class="flex-1 py-2.5 rounded-2xl bg-ocre text-cream text-center text-sm font-semibold">Cliente</div>
+          <div class="flex-1 py-2.5 rounded-2xl bg-white border border-stone text-earth text-center text-sm font-semibold">Comerciante</div>
+        </div>
+
+        <div class="mt-4 bg-white border border-stone rounded-2xl px-3 py-2.5">
+          <div class="text-[10px] text-earth font-semibold">Nombre completo</div>
+          <div class="text-sm">Juan Carlos Morillo</div>
+        </div>
+        <div class="mt-3 bg-white border border-stone rounded-2xl px-3 py-2.5">
+          <div class="text-[10px] text-earth font-semibold">Correo</div>
+          <div class="text-sm">juan@azuaga.es</div>
+        </div>
+        <div class="mt-3 bg-white border border-stone rounded-2xl px-3 py-2.5">
+          <div class="text-[10px] text-earth font-semibold">Contraseña</div>
+          <div class="text-sm text-sec">• • • • • • • •</div>
+        </div>
+
+        <button class="mt-5 w-full py-3.5 bg-gradient-to-br from-earth to-earth-d text-cream rounded-2xl font-semibold text-sm shadow-card">Crear cuenta</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════════ MURO ═════════════════ -->
+<section id="muro" class="scr">
+  <div class="text-center mb-4 font-hand text-earth text-xl">— El muro —</div>
+  <div class="phone">
+    <div class="notch"></div>
+    <div class="screen">
+      <div class="flex justify-between items-center px-5 pt-3.5 text-xs font-semibold"><span>9:41</span><span>●●● ▮</span></div>
+
+      <!-- Header oliva -->
+      <div class="bg-gradient-to-br from-olive to-olive-d text-cream pt-3 pb-5 px-5 rounded-b-3xl relative">
+        <div class="font-serif italic text-ocre-l text-xs">muy buenas,</div>
+        <div class="text-base font-semibold">Hola, <em class="font-serif italic text-ocre-l text-lg">Juan</em>!</div>
+        <div class="font-cor italic text-xs opacity-90 mt-0.5">·  esto es lo nuevo en la plaza hoy  ·</div>
+        <div class="absolute right-3 -bottom-3 w-24 h-24 rounded-full bg-ocre/10 blur-2xl"></div>
+      </div>
+
+      <!-- Chips -->
+      <div class="flex gap-2 px-4 pt-3 overflow-x-auto whitespace-nowrap text-xs">
+        <span class="bg-gradient-to-br from-ocre to-earth text-white px-3 py-1.5 rounded-full font-medium">● Todo</span>
+        <span class="bg-white border border-stone text-smoke px-3 py-1.5 rounded-full">Alimentos</span>
+        <span class="bg-white border border-stone text-smoke px-3 py-1.5 rounded-full">Artesanía</span>
+        <span class="bg-white border border-stone text-smoke px-3 py-1.5 rounded-full">Eventos</span>
+      </div>
+
+      <div class="flex-1 overflow-auto pb-24 pt-2 px-3">
+        <!-- Post 1 -->
+        <div class="bg-white rounded-2xl p-3 mb-3 relative shadow-soft">
+          <div class="absolute left-0 top-3 bottom-3 w-1 bg-gradient-to-b from-ocre to-earth rounded-r"></div>
+          <div class="flex items-center gap-2.5 pl-2">
+            <div class="w-9 h-9 rounded-full bg-gradient-to-br from-stone to-ocre flex items-center justify-center text-white font-serif font-bold text-sm border-2 border-white">P</div>
+            <div class="flex-1">
+              <div class="font-serif font-bold text-sm">Panadería <em class="text-earth font-medium">La Espiga</em><span class="ml-1 bg-olive text-white text-[8px] px-1 py-px rounded">VERIF.</span></div>
+              <div class="font-cor italic text-[11px] text-sec">hace 2 horas · Plaza Vieja</div>
+            </div>
+          </div>
+          <div class="text-xs pl-2 mt-2 leading-relaxed">Pan de pueblo recién hecho, todavía caliente. Os esperamos hasta las 14:00 ✦</div>
+          <div class="mt-2 h-24 rounded-xl bg-gradient-to-br from-amber-700 to-amber-900 relative overflow-hidden">
+            <div class="absolute top-1.5 left-1.5 bg-white/90 text-earth font-cor italic font-semibold text-[10px] px-2 py-0.5 rounded-full">· del horno ·</div>
+          </div>
+          <div class="flex gap-4 mt-2 pl-2 text-[11px] text-sec">
+            <span class="text-err font-bold">♥ 24</span>
+            <span>◐ 5</span>
+            <span>⤴</span>
+          </div>
+        </div>
+
+        <!-- Post 2 -->
+        <div class="bg-white rounded-2xl p-3 mb-3 relative shadow-soft">
+          <div class="absolute left-0 top-3 bottom-3 w-1 bg-gradient-to-b from-ocre to-earth rounded-r"></div>
+          <div class="flex items-center gap-2.5 pl-2">
+            <div class="w-9 h-9 rounded-full bg-gradient-to-br from-olive to-olive-d flex items-center justify-center text-white font-serif font-bold text-sm border-2 border-white">A</div>
+            <div class="flex-1">
+              <div class="font-serif font-bold text-sm">Artesanía <em class="text-earth font-medium">Doña Manuela</em></div>
+              <div class="font-cor italic text-[11px] text-sec">ayer · Calle Real</div>
+            </div>
+          </div>
+          <div class="text-xs pl-2 mt-2 leading-relaxed">Nuevos cestos de mimbre hechos a mano. Ideales para la compra del mercadillo.</div>
+        </div>
+      </div>
+
+      <!-- FAB -->
+      <div class="absolute right-4 bottom-20 w-13 h-13 rounded-2xl bg-gradient-to-br from-earth to-earth-d text-white flex items-center justify-center shadow-card -rotate-3 w-14 h-14">+</div>
+
+      <!-- Bottom nav -->
+      <div class="absolute bottom-0 left-0 right-0 bg-white rounded-t-2xl px-4 py-2.5 flex justify-around shadow-[0_-8px_20px_rgba(35,28,16,0.06)] text-[10px]">
+        <div class="text-olive font-semibold flex flex-col items-center"><div class="text-base">⌂</div>Muro<div class="w-1.5 h-1.5 bg-ocre rounded-full mt-0.5"></div></div>
+        <div class="text-sec flex flex-col items-center"><div class="text-base">⊙</div>Mapa</div>
+        <div class="text-sec flex flex-col items-center"><div class="text-base">⌂</div>Comercios</div>
+        <div class="text-sec flex flex-col items-center"><div class="text-base">◉</div>Perfil</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════════ MAPA ═════════════════ -->
+<section id="mapa" class="scr">
+  <div class="text-center mb-4 font-hand text-earth text-xl">— Mapa de Azuaga —</div>
+  <div class="phone">
+    <div class="notch"></div>
+    <div class="screen">
+      <div class="flex justify-between items-center px-5 pt-3.5 text-xs font-semibold"><span>9:41</span><span>●●● ▮</span></div>
+
+      <!-- Header humo -->
+      <div class="bg-smoke text-cream pt-3 pb-5 px-5 rounded-b-3xl">
+        <div class="font-serif italic text-ocre text-xs">explora</div>
+        <div class="font-serif text-xl font-bold">Mapa de Azuaga</div>
+        <div class="font-cor italic text-xs text-stone mt-0.5">·  los comercios, a un paseo  ·</div>
+      </div>
+
+      <!-- Mapa simulado -->
+      <div class="flex-1 relative" style="background:linear-gradient(135deg,#e9e4d6 0%,#d8d0bd 100%);">
+        <!-- Calles simuladas -->
+        <div class="absolute inset-0 opacity-40" style="background:
+          repeating-linear-gradient(45deg, transparent 0 20px, #b9af9a 20px 21px),
+          repeating-linear-gradient(-45deg, transparent 0 30px, #b9af9a 30px 31px);"></div>
+        <!-- Pins -->
+        <div class="absolute top-12 left-16 text-2xl">📍</div>
+        <div class="absolute top-24 right-20 text-2xl">📍</div>
+        <div class="absolute top-40 left-32 text-2xl">📍</div>
+      </div>
+
+      <!-- Bottom sheet -->
+      <div class="absolute bottom-0 left-0 right-0 bg-cream rounded-t-3xl shadow-card pt-2.5 pb-3 px-4" style="height:200px;">
+        <div class="w-12 h-1.5 bg-stone rounded-full mx-auto"></div>
+        <div class="mt-3">
+          <div class="font-serif italic text-ocre text-xs">a un paseo,</div>
+          <div class="font-serif font-bold text-lg">Cerca de ti</div>
+          <div class="font-cor italic text-[11px] text-sec">3 comercios a menos de 1 km</div>
+        </div>
+        <div class="mt-2 space-y-2 overflow-auto" style="max-height:90px;">
+          <div class="bg-white rounded-xl p-2.5 flex items-center gap-3 shadow-soft">
+            <div class="w-9 h-9 rounded-full bg-gradient-to-br from-stone to-ocre flex items-center justify-center text-white font-serif font-bold text-sm">L</div>
+            <div class="flex-1">
+              <div class="font-serif font-bold text-xs">La Espiga</div>
+              <div class="font-cor italic text-[11px] text-sec">panadería</div>
+            </div>
+            <div class="font-hand text-olive font-bold text-base">320 m</div>
+          </div>
+          <div class="bg-white rounded-xl p-2.5 flex items-center gap-3 shadow-soft">
+            <div class="w-9 h-9 rounded-full bg-gradient-to-br from-olive to-olive-d flex items-center justify-center text-white font-serif font-bold text-sm">B</div>
+            <div class="flex-1">
+              <div class="font-serif font-bold text-xs">Bar El Casino</div>
+              <div class="font-cor italic text-[11px] text-sec">cervecería</div>
+            </div>
+            <div class="font-hand text-olive font-bold text-base">540 m</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════════ COMERCIOS ═════════════════ -->
+<section id="comercios" class="scr">
+  <div class="text-center mb-4 font-hand text-earth text-xl">— Comercios del pueblo —</div>
+  <div class="phone">
+    <div class="notch"></div>
+    <div class="screen">
+      <div class="flex justify-between items-center px-5 pt-3.5 text-xs font-semibold"><span>9:41</span><span>●●● ▮</span></div>
+
+      <div class="bg-gradient-to-br from-olive to-olive-d text-cream pt-3 pb-12 px-5 rounded-b-3xl">
+        <div class="font-serif italic text-ocre-l text-xs">descubre</div>
+        <div class="font-serif text-xl font-bold">Comercios de Azuaga</div>
+        <div class="font-cor italic text-xs opacity-90 mt-0.5">·  vecinos que abren sus puertas  ·</div>
+      </div>
+
+      <!-- Buscador flotante -->
+      <div class="-mt-6 mx-4 bg-white border border-stone rounded-2xl px-3 py-2.5 flex items-center gap-2 shadow-soft">
+        <span class="text-earth">🔍</span>
+        <span class="font-cor italic text-sec text-sm">Busca panaderías, bares, talleres…</span>
+      </div>
+
+      <!-- Chips -->
+      <div class="flex gap-2 px-4 pt-3 overflow-x-auto whitespace-nowrap text-xs">
+        <span class="bg-gradient-to-br from-ocre to-earth text-white px-3 py-1.5 rounded-full font-medium">● Todos</span>
+        <span class="bg-white border border-stone px-3 py-1.5 rounded-full">Alimentos</span>
+        <span class="bg-white border border-stone px-3 py-1.5 rounded-full">Bares</span>
+        <span class="bg-white border border-stone px-3 py-1.5 rounded-full">Servicios</span>
+      </div>
+
+      <div class="flex-1 overflow-auto pb-20 pt-3 px-3 space-y-2">
+        <!-- Card 1 -->
+        <div class="bg-white rounded-2xl p-3 flex gap-3 shadow-soft relative overflow-hidden">
+          <div class="absolute -right-5 top-2 rotate-[40deg] bg-ocre text-white text-[8px] font-bold px-5 py-px tracking-widest">NUEVO</div>
+          <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-stone to-ocre flex items-center justify-center text-white font-serif font-bold text-xl">L</div>
+          <div class="flex-1">
+            <div class="font-serif font-bold text-sm">La Espiga <em class="text-earth font-normal">de Azuaga</em></div>
+            <div class="font-cor italic text-xs text-earth">panadería · obrador tradicional</div>
+            <div class="text-[11px] text-sec mt-1 flex items-center gap-1"><span class="text-earth">📍</span>Plaza Vieja, 14</div>
+            <div class="flex items-center gap-2 mt-1.5">
+              <span class="bg-gradient-to-br from-ocre to-earth text-white text-[10px] px-2 py-0.5 rounded font-bold">★ 4.8</span>
+              <span class="w-1.5 h-1.5 bg-olive rounded-full"></span>
+              <span class="text-[10px] text-olive font-bold">abierto</span>
+              <span class="ml-auto font-hand text-olive font-bold text-sm">a 320 m</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-3 flex gap-3 shadow-soft">
+          <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-olive to-olive-d flex items-center justify-center text-white font-serif font-bold text-xl">B</div>
+          <div class="flex-1">
+            <div class="font-serif font-bold text-sm">Bar <em class="text-earth font-normal">El Casino</em></div>
+            <div class="font-cor italic text-xs text-earth">tapas · cervecería</div>
+            <div class="text-[11px] text-sec mt-1 flex items-center gap-1"><span class="text-earth">📍</span>Calle Real, 22</div>
+            <div class="flex items-center gap-2 mt-1.5">
+              <span class="bg-gradient-to-br from-ocre to-earth text-white text-[10px] px-2 py-0.5 rounded font-bold">★ 4.6</span>
+              <span class="ml-auto font-hand text-olive font-bold text-sm">a 540 m</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-3 flex gap-3 shadow-soft">
+          <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-ocre-l to-earth flex items-center justify-center text-white font-serif font-bold text-xl">M</div>
+          <div class="flex-1">
+            <div class="font-serif font-bold text-sm">Artesanía <em class="text-earth font-normal">Manuela</em></div>
+            <div class="font-cor italic text-xs text-earth">mimbre · cerámica</div>
+            <div class="text-[11px] text-sec mt-1 flex items-center gap-1"><span class="text-earth">📍</span>Calle del Sol, 8</div>
+            <div class="flex items-center gap-2 mt-1.5">
+              <span class="bg-gradient-to-br from-ocre to-earth text-white text-[10px] px-2 py-0.5 rounded font-bold">★ 5.0</span>
+              <span class="ml-auto font-hand text-olive font-bold text-sm">a 1.2 km</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="absolute bottom-0 left-0 right-0 bg-white rounded-t-2xl px-4 py-2.5 flex justify-around shadow-[0_-8px_20px_rgba(35,28,16,0.06)] text-[10px]">
+        <div class="text-sec flex flex-col items-center"><div class="text-base">⌂</div>Muro</div>
+        <div class="text-sec flex flex-col items-center"><div class="text-base">⊙</div>Mapa</div>
+        <div class="text-olive font-semibold flex flex-col items-center"><div class="text-base">⌂</div>Comercios<div class="w-1.5 h-1.5 bg-ocre rounded-full mt-0.5"></div></div>
+        <div class="text-sec flex flex-col items-center"><div class="text-base">◉</div>Perfil</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════════ DETALLE COMERCIO ═════════════════ -->
+<section id="detalle" class="scr">
+  <div class="text-center mb-4 font-hand text-earth text-xl">— Detalle del comercio —</div>
+  <div class="phone">
+    <div class="notch"></div>
+    <div class="screen">
+      <div class="flex justify-between items-center px-5 pt-3.5 text-xs font-semibold"><span>9:41</span><span>●●● ▮</span></div>
+
+      <!-- Header foto Azuaga -->
+      <div class="azuaga-photo h-[170px] rounded-b-3xl flex items-end px-4 pb-3 text-cream">
+        <div class="w-9 h-9 rounded-xl bg-cream/20 backdrop-blur flex items-center justify-center mr-2">‹</div>
+        <div class="flex-1">
+          <div class="font-serif italic text-ocre text-[11px]">CampiñaConnect</div>
+          <div class="font-serif font-bold text-base">Detalle del comercio</div>
+        </div>
+        <div class="w-9 h-9 rounded-xl bg-cream/20 backdrop-blur flex items-center justify-center">♥</div>
+      </div>
+
+      <div class="flex-1 overflow-auto -mt-5">
+        <!-- Card principal -->
+        <div class="mx-4 bg-white rounded-3xl p-4 shadow-card">
+          <div class="font-serif italic text-ocre text-xs">— en Azuaga —</div>
+          <div class="mt-2 h-32 rounded-2xl bg-gradient-to-br from-amber-100 to-amber-300 flex items-center justify-center text-5xl">🥖</div>
+          <div class="font-serif text-2xl font-bold mt-3">La Espiga <em class="text-earth font-medium">de Azuaga</em></div>
+          <div class="font-cor italic text-sm text-earth">panadería · obrador tradicional desde 1962</div>
+        </div>
+
+        <!-- Card info -->
+        <div class="mx-4 mt-3 bg-white rounded-2xl p-4 shadow-soft">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-stone flex items-center justify-center text-earth">📍</div>
+            <div class="flex-1">
+              <div class="text-[10px] uppercase tracking-widest text-sec font-medium">Dirección</div>
+              <div class="text-sm">Plaza Vieja, 14 · Azuaga</div>
+            </div>
+          </div>
+          <div class="border-t border-dashed border-stone my-3"></div>
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-stone flex items-center justify-center text-earth">📞</div>
+            <div class="flex-1">
+              <div class="text-[10px] uppercase tracking-widest text-sec font-medium">Teléfono</div>
+              <div class="text-sm text-earth font-bold">924 89 00 00</div>
+            </div>
+          </div>
+          <div class="border-t border-dashed border-stone my-3"></div>
+          <div class="text-[10px] uppercase tracking-widest text-sec font-medium">Sobre este comercio</div>
+          <div class="text-sm mt-1 leading-relaxed">Horno tradicional regentado por la familia Núñez. Pan de pueblo, roscas de anís y dulces de temporada.</div>
+        </div>
+
+        <div class="mx-5 mt-5 mb-3 flex items-center gap-3">
+          <div class="font-serif text-base font-bold italic">Lo último</div>
+          <div class="flex-1 h-px bg-gradient-to-r from-ocre to-transparent"></div>
+        </div>
+
+        <div class="mx-3 bg-white rounded-2xl p-3 mb-4 relative shadow-soft">
+          <div class="absolute left-0 top-3 bottom-3 w-1 bg-gradient-to-b from-ocre to-earth rounded-r"></div>
+          <div class="flex items-center gap-2 pl-2">
+            <div class="w-8 h-8 rounded-full bg-gradient-to-br from-stone to-ocre flex items-center justify-center text-white font-serif font-bold text-xs">L</div>
+            <div class="flex-1">
+              <div class="font-serif font-bold text-xs">La Espiga<span class="ml-1 bg-olive text-white text-[7px] px-1 py-px rounded">VERIF.</span></div>
+              <div class="font-cor italic text-[10px] text-sec">hace 2 horas</div>
+            </div>
+          </div>
+          <div class="text-xs pl-2 mt-1.5">Roscas de anís recién salidas del horno. Quedan pocas ✦</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════════ PERFIL ═════════════════ -->
+<section id="perfil" class="scr">
+  <div class="text-center mb-4 font-hand text-earth text-xl">— Tu perfil —</div>
+  <div class="phone">
+    <div class="notch"></div>
+    <div class="screen">
+      <div class="flex justify-between items-center px-5 pt-3.5 text-xs font-semibold"><span>9:41</span><span>●●● ▮</span></div>
+
+      <!-- Header foto Azuaga -->
+      <div class="azuaga-photo h-[210px] rounded-b-3xl relative px-5 pt-3">
+        <div class="font-serif italic text-ocre text-xs">tu rinconcito en</div>
+        <div class="font-serif text-lg text-cream font-bold">CampiñaConnect</div>
+      </div>
+
+      <!-- Avatar flotante -->
+      <div class="relative -mt-16 flex justify-center">
+        <div class="w-28 h-28 rounded-full bg-cream p-1.5 shadow-card">
+          <div class="w-full h-full rounded-full bg-gradient-to-br from-ocre to-earth flex items-center justify-center text-cream font-serif italic font-bold text-5xl">J</div>
+        </div>
+      </div>
+
+      <div class="text-center mt-3">
+        <div class="font-serif text-xl font-bold">Juan <em class="text-earth font-medium">Carlos</em></div>
+        <div class="text-xs text-sec">juan@azuaga.es</div>
+        <div class="inline-flex items-center gap-1.5 mt-2 bg-gradient-to-br from-ocre to-earth text-white text-xs font-serif italic px-3 py-1 rounded-full shadow-card">★ Vecino verificado</div>
+        <div class="mt-3 font-cor italic text-sec text-sm px-6">"cuidamos lo nuestro porque es nuestro"</div>
+      </div>
+
+      <div class="flex-1 overflow-auto px-4 pt-4 pb-20 space-y-2">
+        <div class="bg-white rounded-2xl p-3.5 flex items-center gap-3 shadow-soft relative">
+          <div class="absolute left-0 top-3 bottom-3 w-1 bg-ocre rounded-r"></div>
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-stone to-ocre/30 flex items-center justify-center text-earth">◉</div>
+          <div class="flex-1">
+            <div class="font-serif font-bold text-sm">Mi cuenta</div>
+            <div class="font-cor italic text-[11px] text-sec">datos personales y privacidad</div>
+          </div>
+          <div class="text-earth">›</div>
+        </div>
+        <div class="bg-white rounded-2xl p-3.5 flex items-center gap-3 shadow-soft relative">
+          <div class="absolute left-0 top-3 bottom-3 w-1 bg-ocre rounded-r"></div>
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-stone to-ocre/30 flex items-center justify-center text-earth">⌂</div>
+          <div class="flex-1">
+            <div class="font-serif font-bold text-sm">Mis comercios</div>
+            <div class="font-cor italic text-[11px] text-sec">gestiona los que has subido</div>
+          </div>
+          <div class="text-earth">›</div>
+        </div>
+        <div class="bg-white rounded-2xl p-3.5 flex items-center gap-3 shadow-soft relative">
+          <div class="absolute left-0 top-3 bottom-3 w-1 bg-ocre rounded-r"></div>
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-stone to-ocre/30 flex items-center justify-center text-earth">?</div>
+          <div class="flex-1">
+            <div class="font-serif font-bold text-sm">Ayuda y soporte</div>
+            <div class="font-cor italic text-[11px] text-sec">escríbenos, somos vecinos</div>
+          </div>
+          <div class="text-earth">›</div>
+        </div>
+      </div>
+
+      <div class="absolute bottom-0 left-0 right-0 bg-white rounded-t-2xl px-4 py-2.5 flex justify-around shadow-[0_-8px_20px_rgba(35,28,16,0.06)] text-[10px]">
+        <div class="text-sec flex flex-col items-center"><div class="text-base">⌂</div>Muro</div>
+        <div class="text-sec flex flex-col items-center"><div class="text-base">⊙</div>Mapa</div>
+        <div class="text-sec flex flex-col items-center"><div class="text-base">⌂</div>Comercios</div>
+        <div class="text-olive font-semibold flex flex-col items-center"><div class="text-base">◉</div>Perfil<div class="w-1.5 h-1.5 bg-ocre rounded-full mt-0.5"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════════ NUEVO COMERCIO ═════════════════ -->
+<section id="nuevocom" class="scr">
+  <div class="text-center mb-4 font-hand text-earth text-xl">— Subir comercio —</div>
+  <div class="phone">
+    <div class="notch"></div>
+    <div class="screen">
+      <div class="flex justify-between items-center px-5 pt-3.5 text-xs font-semibold"><span>9:41</span><span>●●● ▮</span></div>
+      <div class="azuaga-photo h-[110px] rounded-b-3xl flex items-end px-4 pb-3 text-cream">
+        <div class="w-9 h-9 rounded-xl bg-cream/20 backdrop-blur flex items-center justify-center mr-2">‹</div>
+        <div class="flex-1">
+          <div class="font-serif italic text-ocre text-[11px]">CampiñaConnect</div>
+          <div class="font-serif font-bold text-base">Nuevo comercio</div>
+        </div>
+      </div>
+
+      <div class="flex-1 overflow-auto px-4 py-4">
+        <div class="font-serif italic text-ocre text-xs">cuéntanos sobre</div>
+        <div class="font-serif text-2xl font-bold">Tu comercio</div>
+        <div class="font-cor italic text-sec text-sm">·  para que tus vecinos te encuentren  ·</div>
+
+        <div class="mt-5 flex flex-col items-center">
+          <div class="w-32 h-32 rounded-full bg-cream p-1.5 shadow-card">
+            <div class="w-full h-full rounded-full bg-gradient-to-br from-ocre to-earth flex items-center justify-center text-cream text-4xl">⌂</div>
+          </div>
+          <button class="mt-2 text-xs text-earth font-bold underline">+ subir logo</button>
+        </div>
+
+        <div class="mt-4 space-y-3">
+          <div class="bg-white border-2 border-earth rounded-2xl px-3 py-2.5">
+            <div class="text-[10px] text-earth font-bold uppercase tracking-widest">Nombre</div>
+            <div class="text-sm">Panadería La Espiga</div>
+          </div>
+          <div class="bg-white border border-stone rounded-2xl px-3 py-2.5">
+            <div class="text-[10px] text-sec font-bold uppercase tracking-widest">Tipo</div>
+            <div class="text-sm text-sec">Frutería, bar, panadería…</div>
+          </div>
+          <div class="bg-white border border-stone rounded-2xl px-3 py-2.5">
+            <div class="text-[10px] text-sec font-bold uppercase tracking-widest">📍 Dirección</div>
+            <div class="text-sm text-sec">Plaza Vieja, 14</div>
+          </div>
+        </div>
+
+        <div class="mt-3 bg-white rounded-2xl p-3 flex items-center gap-3 shadow-soft">
+          <div class="w-10 h-10 rounded-xl bg-stone flex items-center justify-center text-earth">📍</div>
+          <div class="flex-1">
+            <div class="font-serif font-bold text-sm">Ubicación en el mapa</div>
+            <div class="font-cor italic text-xs text-sec">·  aún sin elegir  ·</div>
+          </div>
+          <button class="text-earth font-bold text-xs">Elegir</button>
+        </div>
+
+        <button class="mt-4 w-full py-3.5 bg-gradient-to-br from-earth to-earth-d text-cream rounded-2xl font-bold text-sm shadow-card">Guardar comercio</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════════ NUEVA PUBLICACIÓN ═════════════════ -->
+<section id="nuevapub" class="scr">
+  <div class="text-center mb-4 font-hand text-earth text-xl">— Nueva publicación —</div>
+  <div class="phone">
+    <div class="notch"></div>
+    <div class="screen">
+      <div class="flex justify-between items-center px-5 pt-3.5 text-xs font-semibold"><span>9:41</span><span>●●● ▮</span></div>
+      <div class="azuaga-photo h-[110px] rounded-b-3xl flex items-end px-4 pb-3 text-cream">
+        <div class="w-9 h-9 rounded-xl bg-cream/20 backdrop-blur flex items-center justify-center mr-2">‹</div>
+        <div class="flex-1">
+          <div class="font-serif italic text-ocre text-[11px]">CampiñaConnect</div>
+          <div class="font-serif font-bold text-base">Nueva publicación</div>
+        </div>
+      </div>
+
+      <div class="flex-1 overflow-auto px-4 py-4">
+        <div class="font-serif italic text-ocre text-xs">cuenta a tus vecinos</div>
+        <div class="font-serif text-2xl font-bold">Nueva publicación</div>
+        <div class="font-cor italic text-sec text-sm">·  comparte una oferta o novedad  ·</div>
+
+        <div class="mt-5 text-[10px] uppercase tracking-widest text-earth font-bold">Publicas como</div>
+        <div class="mt-1 bg-white rounded-2xl px-3 py-3 text-sm font-medium shadow-soft flex items-center justify-between">
+          <span>Panadería La Espiga</span>
+          <span class="text-earth">▾</span>
+        </div>
+
+        <div class="mt-3 bg-white border-2 border-earth rounded-2xl px-3 py-3">
+          <div class="text-[10px] text-earth font-bold uppercase tracking-widest">¿Qué quieres contar?</div>
+          <div class="text-sm mt-1">Pan de pueblo recién hecho, todavía caliente. Os esperamos hasta las 14:00 ✦</div>
+        </div>
+
+        <div class="mt-3 rounded-2xl bg-stone p-3 shadow-soft flex flex-col items-center">
+          <div class="h-32 w-full rounded-xl bg-gradient-to-br from-amber-700 to-amber-900 flex items-center justify-center text-5xl">🥖</div>
+          <div class="mt-2 text-xs text-sec font-cor italic">previsualización</div>
+        </div>
+
+        <button class="mt-3 w-full bg-stone text-earth py-2.5 rounded-2xl text-sm font-bold">+ Adjuntar otra imagen / vídeo</button>
+
+        <button class="mt-4 w-full py-3.5 bg-gradient-to-br from-earth to-earth-d text-cream rounded-2xl font-bold text-sm shadow-card">Publicar</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════════ SELECTOR UBICACIÓN ═════════════════ -->
+<section id="ubicacion" class="scr">
+  <div class="text-center mb-4 font-hand text-earth text-xl">— Ponle un pin —</div>
+  <div class="phone">
+    <div class="notch"></div>
+    <div class="screen">
+      <div class="flex justify-between items-center px-5 pt-3.5 text-xs font-semibold"><span>9:41</span><span>●●● ▮</span></div>
+
+      <div class="azuaga-photo h-[100px] rounded-b-3xl flex items-end px-4 pb-3 text-cream">
+        <div class="w-9 h-9 rounded-xl bg-cream/20 backdrop-blur flex items-center justify-center mr-2">‹</div>
+        <div class="flex-1">
+          <div class="font-serif italic text-ocre text-[11px]">CampiñaConnect</div>
+          <div class="font-serif font-bold text-base">Ubicación</div>
+        </div>
+      </div>
+
+      <!-- Nota tierra -->
+      <div class="mx-4 -mt-4 bg-earth rounded-2xl p-3.5 shadow-card flex items-center gap-3">
+        <div class="text-ocre text-xl">📍</div>
+        <div class="flex-1">
+          <div class="font-serif italic text-ocre text-[11px]">ponle un pin a tu comercio</div>
+          <div class="font-serif text-cream text-sm">Toca o arrastra el marcador para fijar la ubicación</div>
+        </div>
+      </div>
+
+      <!-- Mapa simulado -->
+      <div class="flex-1 mt-3 mx-3 rounded-2xl relative overflow-hidden" style="background:linear-gradient(135deg,#e9e4d6 0%,#d8d0bd 100%);">
+        <div class="absolute inset-0 opacity-40" style="background:
+          repeating-linear-gradient(45deg, transparent 0 20px, #b9af9a 20px 21px),
+          repeating-linear-gradient(-45deg, transparent 0 30px, #b9af9a 30px 31px);"></div>
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-full text-4xl">📍</div>
+      </div>
+
+      <button class="m-4 py-3.5 bg-gradient-to-br from-earth to-earth-d text-cream rounded-2xl font-bold text-sm shadow-card flex items-center justify-center gap-2">
+        📍 Confirmar ubicación
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════════ ADMIN ═════════════════ -->
+<section id="admin" class="scr">
+  <div class="text-center mb-4 font-hand text-earth text-xl">— Bandeja de moderación —</div>
+  <div class="phone">
+    <div class="notch"></div>
+    <div class="screen">
+      <div class="flex justify-between items-center px-5 pt-3.5 text-xs font-semibold"><span>9:41</span><span>●●● ▮</span></div>
+
+      <div class="azuaga-photo h-[160px] rounded-b-3xl px-5 pt-3 text-cream relative">
+        <div class="absolute top-3 left-3 w-8 h-8 rounded-xl bg-cream/20 backdrop-blur flex items-center justify-center">‹</div>
+        <div class="text-center mt-7">
+          <div class="font-serif italic text-ocre text-xs">cuidamos el pueblo</div>
+          <div class="font-serif text-xl font-bold">Bandeja de reportes</div>
+          <div class="font-cor italic text-xs opacity-90 mt-0.5">·  decide qué se queda y qué no  ·</div>
+        </div>
+      </div>
+
+      <!-- Contadores -->
+      <div class="-mt-5 mx-4 bg-white rounded-2xl shadow-card p-3.5 grid grid-cols-3 divide-x divide-stone">
+        <div class="text-center">
+          <div class="font-serif font-bold text-2xl text-err">7</div>
+          <div class="font-serif italic text-[11px] text-sec">abiertos</div>
+        </div>
+        <div class="text-center">
+          <div class="font-serif font-bold text-2xl text-olive">42</div>
+          <div class="font-serif italic text-[11px] text-sec">resueltos</div>
+        </div>
+        <div class="text-center">
+          <div class="font-serif font-bold text-2xl text-sec">11</div>
+          <div class="font-serif italic text-[11px] text-sec">descartados</div>
+        </div>
+      </div>
+
+      <div class="flex-1 overflow-auto px-3 pt-3 pb-4 space-y-2">
+        <div class="bg-white rounded-2xl p-3 relative shadow-soft">
+          <div class="absolute left-0 top-3 bottom-3 w-1 bg-earth rounded-r"></div>
+          <div class="flex items-center gap-2 pl-2">
+            <span class="bg-stone text-earth text-[9px] font-bold tracking-widest px-2 py-0.5 rounded-full">PUBLICACIÓN</span>
+            <span class="font-serif italic text-ocre text-xs">·  spam</span>
+            <span class="ml-auto font-serif italic text-[10px] text-sec">5 jun · 11:24</span>
+          </div>
+          <div class="font-serif font-bold text-sm pl-2 mt-2">Panadería La Espiga: ofertas falsas</div>
+          <div class="font-serif italic text-xs text-sec pl-2 mt-1">"publican lo mismo cada 5 minutos"</div>
+          <div class="flex justify-end gap-2 mt-3">
+            <button class="text-sec text-xs font-semibold px-3 py-1.5">Descartar</button>
+            <button class="bg-err text-cream text-xs font-bold rounded-xl px-4 py-1.5">Borrar</button>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-3 relative shadow-soft">
+          <div class="absolute left-0 top-3 bottom-3 w-1 bg-earth rounded-r"></div>
+          <div class="flex items-center gap-2 pl-2">
+            <span class="bg-stone text-earth text-[9px] font-bold tracking-widest px-2 py-0.5 rounded-full">COMERCIO</span>
+            <span class="font-serif italic text-ocre text-xs">·  información falsa</span>
+            <span class="ml-auto font-serif italic text-[10px] text-sec">5 jun · 09:02</span>
+          </div>
+          <div class="font-serif font-bold text-sm pl-2 mt-2">Taller "Manolo y sus hijos"</div>
+          <div class="font-serif italic text-xs text-sec pl-2 mt-1">"el horario que pone no es el real"</div>
+          <div class="flex justify-end gap-2 mt-3">
+            <button class="text-sec text-xs font-semibold px-3 py-1.5">Descartar</button>
+            <button class="bg-err text-cream text-xs font-bold rounded-xl px-4 py-1.5">Borrar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="text-center text-sec font-cor italic py-10">
+  Diseñado con <span class="text-earth">♥</span> para los vecinos de Azuaga.
+  <span class="block font-hand text-earth text-lg mt-1">— Juan Carlos · 2026 —</span>
+</footer>
+
+<script>
+  const btns = document.querySelectorAll('.nav-btn');
+  const screens = document.querySelectorAll('.scr');
+  btns.forEach(b => b.addEventListener('click', () => {
+    btns.forEach(x => x.classList.remove('active'));
+    screens.forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    const target = document.getElementById(b.dataset.target);
+    if (target) {
+      target.classList.add('active');
+      window.scrollTo({ top: 240, behavior:'smooth' });
+    }
+  }));
+</script>
+
+</body>
+</html>
