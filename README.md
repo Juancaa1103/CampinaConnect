@@ -156,7 +156,7 @@ app/src/main/java/com/morillo/campinaconnect/
 
 ## Autor
 
-**Juan Carlos Morillo Muñoz** — Técnico Superior en DAM (thePower FP Oficial) · [LinkedIn](https://www.linkedin.com/in/juancamomu)
+**Juan Carlos Morillo Muñoz** — Proyecto final de DAM en thePower FP Oficial · [LinkedIn](https://www.linkedin.com/in/juancamomu)
 
 Localidad de despliegue piloto: **Azuaga (Badajoz)**.
 
