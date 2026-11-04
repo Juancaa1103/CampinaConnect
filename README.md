@@ -4,6 +4,14 @@ Aplicación móvil Android nativa que digitaliza el comercio local de Azuaga (Ba
 
 > Proyecto Intermodular (PIDAM) del ciclo formativo **Desarrollo de Aplicaciones Multiplataforma (DAM) 2025/26** — thePower FP Oficial.
 
+![Kotlin](https://img.shields.io/badge/Kotlin-100%25-7F52FF?logo=kotlin&logoColor=white)
+![Android](https://img.shields.io/badge/Android-7.0%2B%20(API%2024)-3DDC84?logo=android&logoColor=white)
+![Firebase](https://img.shields.io/badge/Firebase-Auth%20%C2%B7%20Firestore%20%C2%B7%20Storage-FFCA28?logo=firebase&logoColor=black)
+![MVVM](https://img.shields.io/badge/arquitectura-MVVM%20%2B%20Repository-4A5C2A)
+
+![Pantallas de CampiñaConnect](docs/img/pantallas.png)
+*Pantallas con el rediseño visual 2.0: login, registro, muro, mapa, comercios y perfil.*
+
 ---
 
 ## Tabla de contenidos
