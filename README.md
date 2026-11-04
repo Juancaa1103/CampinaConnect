@@ -80,7 +80,7 @@ Patrón **MVVM (Model-View-ViewModel)** con capa de repositorio:
 ## Instalación
 
 ```bash
-git clone https://github.com/<tu-usuario>/CampinaConnect.git
+git clone https://github.com/Juancaa1103/CampinaConnect.git
 cd CampinaConnect
 ```
 
@@ -148,7 +148,7 @@ app/src/main/java/com/morillo/campinaconnect/
 
 ## Autor
 
-**Juan Carlos Morillo Muñoz** — Alumno de DAM 2025/26 — thePower FP Oficial.
+**Juan Carlos Morillo Muñoz** — Técnico Superior en DAM (thePower FP Oficial) · [LinkedIn](https://www.linkedin.com/in/juancamomu)
 
 Localidad de despliegue piloto: **Azuaga (Badajoz)**.
 
